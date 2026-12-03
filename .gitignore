@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.part
+
+# Published inputs can be restored and verified with fetch_sources.py.
+/figure2c/published_fig2.jpg
+/reference/Science_2023_adh3916_SM.pdf
+/reference/Science_2023_adh3916_Movie_S2.mp4
+
+# Local acquisition sessions created by the bench guide.
+/release_10x/session_*/

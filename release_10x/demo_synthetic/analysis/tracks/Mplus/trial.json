@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "threshold": 130.0,
+  "tip_x_mm": 10.175,
+  "tip_y_mm": 0.7875,
+  "y0_mm": 0.225,
+  "y5_mm": 0.425,
+  "y10_mm": 0.75,
+  "e_mm": 0.225,
+  "g_mm": 0.12500000000000003,
+  "yaw_deg": 1.4786317202149524,
+  "fit_e_mm": 0.23097513230795808,
+  "fit_rms_mm": 0.007004435555630306,
+  "frame": 23,
+  "time_s": 0.9583333333333334,
+  "hold_start_frame": 17,
+  "hold_end_frame": 23,
+  "window_start_frame": 17,
+  "window_end_frame": 23,
+  "hold_frames": 7,
+  "observed_approach": true,
+  "reason": "",
+  "video": "Mplus.avi",
+  "calibration": "calibration.json",
+  "fps": 24.0,
+  "decoded_frames": 30,
+  "analyzed_frames": 30,
+  "overlay_frame": 23,
+  "first_tracked_tip_x_mm": 1.0,
+  "hold_from_frame": 17,
+  "status_counts": {
+    "ok": 30
+  },
+  "settings": {
+    "stride": 1,
+    "threshold": null,
+    "hold_s": 0.25,
+    "settle_range_mm": 0.12,
+    "gate_mm": 1.5,
+    "max_width_mm": 1.3,
+    "max_fit_rms_mm": 0.1,
+    "backtrack_mm": 0.3,
+    "stationary_metrics": [
+      "tip_x_mm",
+      "y0_mm",
+      "y5_mm",
+      "y10_mm"
+    ],
+    "target_tip_window_mm": [
+      10.0,
+      10.4
+    ]
+  }
+}

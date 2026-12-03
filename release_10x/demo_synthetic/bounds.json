@@ -1,0 +1,6 @@
+{
+  "y_bound_mm": 0.026,
+  "g_bound_mm": 0.04,
+  "yaw_bound_deg": 0.42,
+  "offset_bound_mm": 0.02
+}

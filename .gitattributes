@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.avi binary
+*.pdf binary
+*.png binary
+*.zip binary

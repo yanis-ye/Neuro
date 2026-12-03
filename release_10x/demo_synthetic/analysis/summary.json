@@ -1,0 +1,23 @@
+{
+  "recorded_rows": 4,
+  "strip_count": 2,
+  "run_status": {
+    "ok": 4
+  },
+  "nominal_plan_checked": true,
+  "by_independent_pair": [
+    {
+      "pair_id": "P1",
+      "endpoint_verdict": "incomplete",
+      "bend_verdict": "incomplete",
+      "model_endpoint_verdict": "incomplete",
+      "joint_observation": "incomplete"
+    }
+  ],
+  "bounds": {
+    "y_bound_mm": 0.026,
+    "g_bound_mm": 0.04,
+    "yaw_bound_deg": 0.42,
+    "offset_bound_mm": 0.02
+  }
+}

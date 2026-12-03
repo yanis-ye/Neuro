@@ -1,0 +1,5 @@
+run_id,pair_id,strip_id,nominal_yaw_deg,reload,video,calibration,review,hold_from_frame,invalid_from_frame,notes
+Tzero,P1,T1,0,1,Tzero.avi,calibration.json,ok,17,,synthetic video
+Mzero,P1,M1,0,1,Mzero.avi,calibration.json,ok,17,,synthetic video
+Tminus,P1,T1,-1.5,1,Tminus.avi,calibration.json,ok,17,,synthetic video
+Mplus,P1,M1,1.5,1,Mplus.avi,calibration.json,ok,17,,synthetic video
