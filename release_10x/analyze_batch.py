@@ -15,6 +15,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from exit_geometry import lateral_position, three_point_bend
 
+# Opposed setting magnitude (deg). Changed from 1.5 to 2.5 on 2026-12-04, before any
+# formal release: the guide-slot clearance tilts T about 0.6 deg more than M, which
+# would leave +-1.5 deg near the reversal threshold (theory/README.md).
+OPPOSED_DEG = 2.5
+
 
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -67,7 +72,7 @@ def manifest(path):
             raise ValueError(f"{rid}: invalid specimen pairing")
         r["nominal_yaw_deg"] = number(r["nominal_yaw_deg"], "nominal_yaw_deg")
         r["reload"] = frame_index(r["reload"], "reload")
-        if r["nominal_yaw_deg"] not in (-1.5, 0, 1.5) or r["reload"] not in (1, 2):
+        if r["nominal_yaw_deg"] not in (-OPPOSED_DEG, 0, OPPOSED_DEG) or r["reload"] not in (1, 2):
             raise ValueError(f"{rid}: angle or reload is outside the planned design")
         if r["review"] not in ("pending", "ok", "invalid"):
             raise ValueError(f"{rid}: unknown review {r['review']!r}")
@@ -262,7 +267,7 @@ def compare(rows, bounds):
             res = dict(pair_id=pair, reload=rep, endpoint_verdict="incomplete",
                        bend_verdict="incomplete", model_endpoint_verdict="incomplete")
             endpoint, expected = [], []
-            for name, a, b in [("aligned", 0, 0), ("opposed", -1.5, 1.5)]:
+            for name, a, b in [("aligned", 0, 0), ("opposed", -OPPOSED_DEG, OPPOSED_DEG)]:
                 t, m = cells.get((pair,rep,"T",a)), cells.get((pair,rep,"M",b))
                 if t is None or m is None:
                     continue
