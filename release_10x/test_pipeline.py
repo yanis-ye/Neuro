@@ -17,6 +17,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from analyze_batch import OPPOSED_DEG
+
 
 HERE = Path(__file__).resolve().parent
 FPS = 24
@@ -159,9 +161,17 @@ def write_inputs(folder):
     return cal, bounds, spec
 
 
+def opposed_shifts():
+    """Distal-only shifts of the opposed T release at the planned magnitude: one makes
+    the data contradict the predicted reversal (opposed gap +0.274 mm), one leaves the
+    gap within 0.001 mm of zero. At +-1.5 deg they are 0.48 and 0.205 mm."""
+    gap = float(curve_y(10, 85, -OPPOSED_DEG, 0.23) - curve_y(10, 185, OPPOSED_DEG, 0.23))
+    return {'Tshift': round(0.274 - gap, 3), 'Ttie': round(-0.001 - gap, 3)}
+
+
 def primary_conditions(tight_opposed='Tminus'):
     return [('T',85,0,'Tzero'), ('M',185,0,'Mzero'),
-            ('T',85,-1.5,tight_opposed), ('M',185,1.5,'Mplus')]
+            ('T',85,-OPPOSED_DEG,tight_opposed), ('M',185,OPPOSED_DEG,'Mplus')]
 
 
 def manifest_row(run, group, yaw):
@@ -349,12 +359,13 @@ class ReleaseVideoTests(unittest.TestCase):
                 self.assertFalse((out/'trial.json').exists())
 
     def test_yaw_is_independent_of_distal_shape(self):
-        baseline = self.track('Tminus', 85, -1.5)
-        altered = self.track('Tshift', 85, -1.5, shift=0.48)
-        self.check_coordinates(baseline, 85, -1.5, 0.23)
-        self.check_coordinates(altered, 85, -1.5, 0.23, 0.48)
+        shift = opposed_shifts()['Tshift']
+        baseline = self.track('Tminus', 85, -OPPOSED_DEG)
+        altered = self.track('Tshift', 85, -OPPOSED_DEG, shift=shift)
+        self.check_coordinates(baseline, 85, -OPPOSED_DEG, 0.23)
+        self.check_coordinates(altered, 85, -OPPOSED_DEG, 0.23, shift)
         self.assertAlmostEqual(altered['yaw_deg'], baseline['yaw_deg'], delta=0.20)
-        self.assertAlmostEqual(altered['y10_mm'] - baseline['y10_mm'], 0.48,
+        self.assertAlmostEqual(altered['y10_mm'] - baseline['y10_mm'], shift,
                                delta=0.035)
 
     def test_ambiguous_incomplete_and_short_releases_are_rejected(self):
@@ -373,7 +384,7 @@ class ReleaseVideoTests(unittest.TestCase):
     def primary_rows(self, tight_opposed='Tminus'):
         rows = []
         for group, radius, yaw, run in primary_conditions(tight_opposed):
-            shift = {'Tshift':0.48, 'Ttie':0.205}.get(run, 0.0)
+            shift = opposed_shifts().get(run, 0.0)
             trial = self.track(run, radius, yaw, shift=shift)
             self.assertEqual(trial['status'], 'ok', trial)
             rows.append(manifest_row(run, group, yaw))

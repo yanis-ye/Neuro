@@ -44,7 +44,7 @@
   ],
   "check_errors_mm": [
     1.577426777797069e-07,
-    4.9091479326079934e-08
+    4.909148287879361e-08
   ],
   "max_check_error_mm": 0.04,
   "source": "synthetic_calibration.png",
