@@ -410,6 +410,84 @@ class ReleaseVideoTests(unittest.TestCase):
         self.assertEqual(pair['endpoint_verdict'], 'reversal', pair)
         self.assertEqual(pair['bend_verdict'], 'retained', pair)
 
+    def test_preflight_resolves_reversal_only_with_tight_setup_bounds(self):
+        manifest = self.root/'preflight-runs.csv'
+        rows = [dict(manifest_row('planned-'+run, group, yaw),
+                     review='pending', hold_from_frame='', notes='')
+                for group, _, yaw, run in primary_conditions()]
+        write_rows(manifest, RUN_FIELDS, rows)
+        bounds = self.root/'preflight-bounds.json'
+        bounds.write_text(json.dumps({k: BOUNDS[k] for k in ('y_bound_mm', 'g_bound_mm')}),
+                          encoding='utf-8')
+        out = self.root/'preflight'
+        args = ['preflight', '--runs', manifest, '--specimens', self.spec,
+                '--bounds', bounds, '--out', out, '--setup-offset-bound-mm', 0.02]
+        for yaw_bound, verdict in [(0.15, 'reversal'), (1.6, 'unresolved')]:
+            with self.subTest(yaw_bound=yaw_bound):
+                proc = run_cli('analyze_batch.py', *args, '--setup-yaw-bound-deg', yaw_bound)
+                self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+                pair, = read_rows(out/'preflight_pairs.csv')
+                self.assertEqual((pair['pair_id'], pair['reload']), ('P1', '1'))
+                self.assertEqual(pair['pose_source'], 'nominal')
+                self.assertEqual(pair['endpoint_verdict'], verdict, pair)
+                self.assertEqual(pair['bend_verdict'], 'retained', pair)
+                self.assertAlmostEqual(float(pair['aligned_delta_mm']), 0.320, places=3)
+                self.assertAlmostEqual(float(pair['opposed_delta_mm']), -0.556, places=3)
+                self.assertGreater(float(pair['opposed_g_low_mm']), 0)
+                if verdict == 'reversal':
+                    self.assertGreater(float(pair['aligned_low_mm']), 0)
+                    self.assertLess(float(pair['opposed_high_mm']), 0)
+                else:
+                    self.assertLess(float(pair['opposed_low_mm']), 0)
+                    self.assertGreater(float(pair['opposed_high_mm']), 0)
+        self.assertFalse((out/'tracks').exists())
+
+    def test_preflight_uses_frozen_contact_poses_for_the_full_design(self):
+        manifest = HERE/'runs.csv'
+        specimens = self.root/'contact-specimens.csv'
+        strips = read_rows(HERE/'specimens.csv')
+        for strip in strips:
+            strip.update(radius_mm={'T': 85, 'M': 185}[strip['group']], radius_bound_mm=0.2)
+        write_rows(specimens, list(strips[0]), strips)
+        contact = self.root/'contact-poses'
+        inputs = ['--runs', manifest, '--specimens', specimens]
+        proc = run_cli('../theory/predict_exit_plan.py', *inputs, '--clearance', 0.06,
+                       '--clearance-bound', 0.01, '--guide-length', 18, '--out', contact)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        self.assertEqual(len(read_rows(contact/'contact_plan_runs.csv')), 36)
+        out = self.root/'contact-preflight'
+        args = ['preflight', *inputs, '--bounds', self.bounds, '--out', out,
+                '--setup-yaw-bound-deg', 0.15, '--setup-offset-bound-mm', 0.02,
+                '--contact-plan', contact]
+        proc = run_cli('analyze_batch.py', *args)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        report = out/'preflight_pairs.csv'
+        results = read_rows(report)
+        self.assertEqual({(r['pair_id'], r['reload']) for r in results},
+                         {(f'P{pair}', str(reload)) for pair in range(1, 4) for reload in (1, 2)})
+        frozen = {(r['pair_id'], r['reload']): r for r in read_rows(contact/'contact_plan_pairs.csv')}
+        self.assertEqual(len(results), len(frozen))
+        for result in results:
+            reference = frozen[result['pair_id'], result['reload']]
+            self.assertEqual(result['pose_source'], 'contact_plan')
+            self.assertEqual((result['endpoint_verdict'], result['bend_verdict']),
+                             ('reversal', 'retained'), result)
+            for condition in ('aligned', 'opposed'):
+                self.assertAlmostEqual(float(result[f'{condition}_delta_mm']),
+                                       float(reference[f'{condition}_pred_dy_mm']), places=8)
+                self.assertLess(float(result[f'{condition}_low_mm']),
+                                float(reference[f'{condition}_pred_dy_low_mm']))
+                self.assertGreater(float(result[f'{condition}_high_mm']),
+                                   float(reference[f'{condition}_pred_dy_high_mm']))
+        self.assertFalse((out/'tracks').exists())
+
+        original = report.read_bytes()
+        strips[0]['radius_mm'] = 86
+        write_rows(specimens, list(strips[0]), strips)
+        proc = run_cli('analyze_batch.py', *args)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertEqual(report.read_bytes(), original)
+
     def test_published_tracks_work_after_checkout_and_reject_changed_video(self):
         shipped = HERE/'demo_synthetic'
         with tempfile.TemporaryDirectory(prefix='relocated-demo-') as scratch:

@@ -26,15 +26,17 @@ python -B mc_power.py 2000        # 功效分析，约 15 min
 12-05，看任何释放之前，按实测槽宽、膜厚和槽长冻结间隙模型预测（输出文件夹非空时拒绝覆盖）：
 
 ```
-python -B predict_exit_plan.py --runs ../release_10x/runs.csv --specimens ../release_10x/specimens.csv --clearance <g> --clearance-bound 0.01 --guide-length <L> --out ../release_10x/session_01/contact_plan
+python -B predict_exit_plan.py --runs ../release_10x/session_01/runs.csv --specimens ../release_10x/session_01/specimens.csv --clearance <g> --clearance-bound 0.01 --guide-length <L> --out ../release_10x/session_01/contact_plan
 ```
 
 反向角取 runs.csv 里的标签。选“按条带补偿”时加 `--compensate`，每次释放的设定角在 contact_plan_runs.csv 的 setting_deg 列。
 
+生成 `contact_plan` 后可按[软件使用说明](../release_10x/软件使用.md)在拍摄前检查预计效应是否可分辨。将命令中的 `session_01` 换成实际的实验目录名。
+
 12-08，`analyze_batch.py report` 之后运行全试验判定，结果写到 analysis/study_verdict.json：
 
 ```
-python -B study_rules.py --analysis ../release_10x/analysis --specimens ../release_10x/specimens.csv --bounds ../release_10x/bounds.json --contact-plan ../release_10x/session_01/contact_plan
+python -B study_rules.py --analysis ../release_10x/session_01/analysis --specimens ../release_10x/session_01/specimens.csv --bounds ../release_10x/session_01/bounds.json --contact-plan ../release_10x/session_01/contact_plan
 ```
 
 四个误差界由控制实验核定后填入 bounds.json。各误差界需要达到的门槛见报告“写定的判据”一节。

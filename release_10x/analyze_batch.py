@@ -1,8 +1,7 @@
-"""Preregister nominal predictions, track videos, and compare paired releases."""
+"""Preregister predictions, check resolvability, track and compare paired releases."""
 import argparse
 import csv
 import hashlib
-import itertools
 import json
 import math
 import re
@@ -19,6 +18,7 @@ from exit_geometry import lateral_position, three_point_bend
 # formal release: the guide-slot clearance tilts T about 0.6 deg more than M, which
 # would leave +-1.5 deg near the reversal threshold (theory/README.md).
 OPPOSED_DEG = 2.5
+PAIR_CONDITIONS = (("aligned", 0, 0), ("opposed", -OPPOSED_DEG, OPPOSED_DEG))
 
 
 def read_csv(path):
@@ -112,6 +112,22 @@ def check_cells(rows, strips):
 
 def prediction(radius, yaw_deg, e=0):
     return lateral_position(10, 1 / radius, math.radians(yaw_deg), e)
+
+
+def endpoint_interval(radius, rb, yaw_low, yaw_high, e_low, e_high):
+    # On the first forward arc, the slope increases with both yaw and curvature.
+    return (prediction(radius + rb, yaw_low, e_low),
+            prediction(radius - rb, yaw_high, e_high))
+
+
+def bend_interval(radius, rb, yaw_low, yaw_high):
+    # G integrates y'' against a triangular weight of area 25 mm².
+    # y'' = kappa / (1 - (sin(yaw) + kappa*x)**2)**1.5 on the forward arc.
+    k_min, k_max = 1 / (radius + rb), 1 / (radius - rb)
+    s_min = math.sin(math.radians(yaw_low))
+    s_max = math.sin(math.radians(yaw_high)) + 10 * k_max
+    abs_max = max(abs(s_min), abs(s_max))
+    return 25 * k_min, 25 * k_max / (1 - abs_max**2)**1.5
 
 
 def nominal_rows(rows, strips):
@@ -235,15 +251,14 @@ def measured_row(args, r, strips, bounds):
         row[k] = number(t[k], k)
     a, e = row["yaw_deg"], row["e_mm"]
     ab, eb = bounds["yaw_bound_deg"], bounds["offset_bound_mm"]
-    extreme = [prediction(rr, aa, ee) for rr, aa, ee in itertools.product(
-        (radius-rb, radius+rb), (a-ab, a+ab), (e-eb, e+eb))]
+    low, high = endpoint_interval(radius, rb, a - ab, a + ab, e - eb, e + eb)
     pred = prediction(radius, a, e)
     straight = e + 10 * math.tan(math.radians(a))
     y = row["y10_mm"]
     yb = bounds["y_bound_mm"]
-    row.update(pred_y10_mm=pred, pred_low_mm=min(extreme), pred_high_mm=max(extreme),
+    row.update(pred_y10_mm=pred, pred_low_mm=low, pred_high_mm=high,
                residual_mm=y-pred, straight_residual_mm=y-straight,
-               residual_resolved=(y-yb > max(extreme) or y+yb < min(extreme)),
+               residual_resolved=(y-yb > high or y+yb < low),
                pred_g_mm=three_point_bend(10, 1/radius, math.radians(a)))
     return row
 
@@ -258,6 +273,80 @@ def reversal(a, b):
     return "contrary" if a == -1 or b == 1 else "unresolved"
 
 
+def contact_poses(folder, runs, strips):
+    rows = read_csv(folder / "contact_plan_runs.csv")
+    by_id = {row["run_id"]: row for row in rows}
+    if len(by_id) != len(rows) or by_id.keys() != {run["run_id"] for run in runs}:
+        raise ValueError("Contact plan run IDs differ from runs.csv or contain duplicates")
+
+    poses = {}
+    for run in runs:
+        rid, sid = run["run_id"], run["strip_id"]
+        row = by_id[rid]
+        group, radius, rb = strips[sid]
+        numeric = dict(reload=run["reload"], nominal_yaw_deg=run["nominal_yaw_deg"],
+                       radius_mm=radius, radius_bound_mm=rb)
+        if ((row["strip_id"], row["pair_id"], row["group"]) != (sid, run["pair_id"], group)
+                or any(number(row[k], f"{rid}: {k}") != v for k, v in numeric.items())):
+            raise ValueError(f"{rid}: contact plan differs from runs.csv or specimens.csv")
+        fields = ("pred_exit_tangent_deg", "pred_exit_tangent_low_deg", "pred_exit_tangent_high_deg",
+                  "pred_e_mm", "pred_e_low_mm", "pred_e_high_mm")
+        yaw, yaw_low, yaw_high, e, e_low, e_high = (
+            number(row[k], f"{rid}: {k}") for k in fields)
+        if not (yaw_low <= yaw <= yaw_high and e_low <= e <= e_high):
+            raise ValueError(f"{rid}: invalid contact plan pose interval")
+        poses[rid] = yaw, yaw_low, yaw_high, e, e_low, e_high
+    return poses
+
+
+def difference_interval(tight, mild, readout_bound):
+    error = 2 * readout_bound
+    return tight[0] - mild[1] - error, tight[1] - mild[0] + error
+
+
+def preflight_rows(runs, strips, bounds, yaw_bound, offset_bound, poses):
+    cells = {}
+    for run in runs:
+        group, radius, rb = strips[run["strip_id"]]
+        label = run["nominal_yaw_deg"]
+        yaw, yaw_low, yaw_high, e, e_low, e_high = poses.get(run["run_id"], (label, label, label, 0, 0, 0))
+        yaw_low -= yaw_bound
+        yaw_high += yaw_bound
+        cell = run["pair_id"], run["reload"], group, label
+        cells[cell] = dict(
+            y=prediction(radius, yaw, e),
+            y_range=endpoint_interval(radius, rb, yaw_low, yaw_high, e_low - offset_bound, e_high + offset_bound),
+            g=three_point_bend(10, 1 / radius, math.radians(yaw)),
+            g_range=bend_interval(radius, rb, yaw_low, yaw_high),
+        )
+
+    y_bound, g_bound = bounds["y_bound_mm"], bounds["g_bound_mm"]
+    pairs = []
+    for pair, reload in sorted({(run["pair_id"], run["reload"]) for run in runs}):
+        result = dict(pair_id=pair, reload=reload, endpoint_verdict="incomplete", bend_verdict="incomplete",
+                      pose_source="contact_plan" if poses else "nominal", setup_yaw_bound_deg=yaw_bound,
+                      setup_offset_bound_mm=offset_bound, y_bound_mm=y_bound, g_bound_mm=g_bound)
+        endpoint_signs = []
+        for name, at, am in PAIR_CONDITIONS:
+            tight = cells.get((pair, reload, "T", at))
+            mild = cells.get((pair, reload, "M", am))
+            if tight is None or mild is None:
+                continue
+            low, high = difference_interval(tight["y_range"], mild["y_range"], y_bound)
+            result.update({f"{name}_delta_mm": tight["y"] - mild["y"],
+                           f"{name}_low_mm": low, f"{name}_high_mm": high})
+            endpoint_signs.append(signs(low, high))
+            if name == "opposed":
+                g_low, g_high = difference_interval(tight["g_range"], mild["g_range"], g_bound)
+                result.update(opposed_delta_g_mm=tight["g"] - mild["g"],
+                              opposed_g_low_mm=g_low, opposed_g_high_mm=g_high,
+                              bend_verdict={1: "retained", -1: "contrary", 0: "unresolved"}[signs(g_low, g_high)])
+        if len(endpoint_signs) == 2:
+            result["endpoint_verdict"] = reversal(*endpoint_signs)
+        pairs.append(result)
+    return pairs
+
+
 def compare(rows, bounds):
     cells = {(r["pair_id"], r["reload"], r["group"], r["nominal_yaw_deg"]): r
              for r in rows if r["status"] == "ok"}
@@ -267,7 +356,7 @@ def compare(rows, bounds):
             res = dict(pair_id=pair, reload=rep, endpoint_verdict="incomplete",
                        bend_verdict="incomplete", model_endpoint_verdict="incomplete")
             endpoint, expected = [], []
-            for name, a, b in [("aligned", 0, 0), ("opposed", -OPPOSED_DEG, OPPOSED_DEG)]:
+            for name, a, b in PAIR_CONDITIONS:
                 t, m = cells.get((pair,rep,"T",a)), cells.get((pair,rep,"M",b))
                 if t is None or m is None:
                     continue
@@ -302,14 +391,24 @@ def compare(rows, bounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["plan","track","report"])
+    parser.add_argument("action", choices=["plan", "preflight", "track", "report"])
     parser.add_argument("--runs", type=Path, default=Path("runs.csv"))
     parser.add_argument("--specimens", type=Path, default=Path("specimens.csv"))
     parser.add_argument("--bounds", type=Path, default=Path("bounds.json"))
     parser.add_argument("--out", type=Path, default=Path("analysis"))
     parser.add_argument("--run-id", action="append", help="track only specified run (can repeat)")
     parser.add_argument("--threshold", type=int, help="fixed tracking threshold, dark pixels below cutoff")
+    parser.add_argument("--setup-yaw-bound-deg", type=float, help="preflight: additional exit-angle deviation")
+    parser.add_argument("--setup-offset-bound-mm", type=float, help="preflight: additional exit-offset deviation")
+    parser.add_argument("--contact-plan", type=Path, help="preflight: folder containing contact_plan_runs.csv")
     args = parser.parse_args()
+    if args.action == "preflight":
+        yaw_bound = number(args.setup_yaw_bound_deg, "--setup-yaw-bound-deg")
+        offset_bound = number(args.setup_offset_bound_mm, "--setup-offset-bound-mm")
+        if min(yaw_bound, offset_bound) < 0:
+            parser.error("preflight setup bounds must be nonnegative")
+    elif any(v is not None for v in (args.setup_yaw_bound_deg, args.setup_offset_bound_mm, args.contact_plan)):
+        parser.error("setup bounds and --contact-plan are only for preflight")
     rows = manifest(args.runs)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.action == "track":
@@ -327,10 +426,22 @@ def main():
     if dest.exists() and read_csv(dest) != [{k:str(v) for k,v in p.items()} for p in predicted]:
         raise ValueError("Design or specimen data differ from frozen nominal_plan.csv. Check inputs.")
     config = json.loads(args.bounds.read_text(encoding="utf-8-sig"))
-    bounds = {k: number(config.get(k), k) for k in
-              ("y_bound_mm", "g_bound_mm", "yaw_bound_deg", "offset_bound_mm")}
+    required = ("y_bound_mm", "g_bound_mm")
+    if args.action == "report":
+        required += ("yaw_bound_deg", "offset_bound_mm")
+    bounds = {k: number(config.get(k), k) for k in required}
     if min(bounds.values()) <= 0:
         raise ValueError("Enter positive empirical absolute bounds from calibration controls")
+    if args.action == "preflight":
+        poses = contact_poses(args.contact_plan, rows, strips) if args.contact_plan else {}
+        pairs = preflight_rows(rows, strips, bounds, yaw_bound, offset_bound, poses)
+        output = args.out / "preflight_pairs.csv"
+        write_csv(output, pairs)
+        for pair in pairs:
+            print(f"{pair['pair_id']} reload {pair['reload']}: "
+                  f"endpoint={pair['endpoint_verdict']}, bend={pair['bend_verdict']}")
+        print(output)
+        return
     observations = [measured_row(args, r, strips, bounds) for r in rows]
     paired = compare(observations, bounds)
     write_csv(args.out / "measurements.csv", observations)
