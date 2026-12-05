@@ -368,6 +368,52 @@ class ReleaseVideoTests(unittest.TestCase):
         self.assertAlmostEqual(altered['y10_mm'] - baseline['y10_mm'], shift,
                                delta=0.035)
 
+    def test_subpixel_yaw_preserves_holdout_and_requires_matching_calibration(self):
+        yaw = -OPPOSED_DEG
+        binary = self.track('Tminus', 85, yaw)
+        self.assertEqual(binary['settings']['yaw_method'], 'binary')
+        manifest = self.root/'subpixel-runs.csv'
+        write_rows(manifest, RUN_FIELDS, [manifest_row('Tminus', 'T', yaw)])
+        out = self.root/'subpixel-analysis'
+        inputs = ['--runs', manifest, '--out', out]
+        proc = run_cli('analyze_batch.py', 'track', *inputs, '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        trial = json.loads((out/'tracks'/'Tminus'/'trial.json').read_text(encoding='utf-8'))
+        self.assertEqual(trial['settings']['yaw_method'], 'subpixel')
+        self.assertEqual(trial['status'], 'ok', trial)
+        self.assertAlmostEqual(trial['yaw_deg'], yaw, delta=0.25)
+        self.assertNotEqual(trial['yaw_deg'], binary['yaw_deg'])
+        for key in ('frame', 'y0_mm', 'y5_mm', 'y10_mm', 'g_mm', 'e_mm'):
+            self.assertEqual(trial[key], binary[key], key)
+
+        control = self.root/'subpixel-control'
+        proc = run_cli('control_frame.py', self.root/'Tminus.avi', '--calibration', self.cal,
+                       '--out', control, '--yaw', yaw, '--offset', 0.23, '--radius', 85,
+                       '--time', trial['time_s'], '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        measured, = read_rows(control/'control.csv')
+        self.assertEqual(measured['yaw_method'], 'subpixel')
+        self.assertLess(abs(float(measured['error_yaw_deg'])), 0.25)
+
+        report = ['report', *inputs, '--specimens', self.spec]
+        proc = run_cli('analyze_batch.py', *report, '--bounds', self.bounds, '--subpixel-yaw')
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn('yaw_method=subpixel', proc.stderr)
+        self.assertFalse((out/'measurements.csv').exists())
+
+        bounds = self.root/'subpixel-bounds.json'
+        bounds.write_text(json.dumps(dict(BOUNDS, yaw_method='subpixel')), encoding='utf-8')
+        proc = run_cli('analyze_batch.py', *report, '--bounds', bounds, '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        measured, = read_rows(out/'measurements.csv')
+        self.assertEqual(measured['status'], 'ok', measured)
+        self.assertEqual(float(measured['yaw_deg']), trial['yaw_deg'])
+
+        proc = run_cli('analyze_batch.py', *report, '--bounds', self.bounds)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        mismatched, = read_rows(out/'measurements.csv')
+        self.assertEqual(mismatched['status'], 'yaw_method_mismatch_rerun_tracking', mismatched)
+
     def test_ambiguous_incomplete_and_short_releases_are_rejected(self):
         for mode in ('ambiguous', 'short', 'early', 'no_approach', 'unsettled_bend'):
             with self.subTest(mode=mode):

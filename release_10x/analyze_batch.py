@@ -187,6 +187,8 @@ def track(args, rows):
                "--calibration", str(files[1]), "--out", str(dest)]
         if args.threshold is not None:
             cmd.extend(["--threshold", str(args.threshold)])
+        if args.subpixel_yaw:
+            cmd.append("--subpixel-yaw")
         if r["hold_from_frame"] is not None:
             cmd.extend(["--hold-from-frame", str(r["hold_from_frame"])])
         p = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
@@ -226,6 +228,9 @@ def observe(args, r):
         if prov["hold_from_frame"] != r["hold_from_frame"]:
             return None, "stop_annotation_changed_rerun_tracking"
     t = json.loads((dest / "trial.json").read_text(encoding="utf-8"))
+    expected_yaw_method = "subpixel" if args.subpixel_yaw else "binary"
+    if t.get("settings", {}).get("yaw_method", "binary") != expected_yaw_method:
+        return None, "yaw_method_mismatch_rerun_tracking"
     if t["status"] != "ok":
         return None, t.get("reason", t["status"])
     base = args.runs.parent
@@ -398,10 +403,13 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("analysis"))
     parser.add_argument("--run-id", action="append", help="track only specified run (can repeat)")
     parser.add_argument("--threshold", type=int, help="fixed tracking threshold, dark pixels below cutoff")
+    parser.add_argument("--subpixel-yaw", action="store_true", help="use gray-level yaw in track and report")
     parser.add_argument("--setup-yaw-bound-deg", type=float, help="preflight: additional exit-angle deviation")
     parser.add_argument("--setup-offset-bound-mm", type=float, help="preflight: additional exit-offset deviation")
     parser.add_argument("--contact-plan", type=Path, help="preflight: folder containing contact_plan_runs.csv")
     args = parser.parse_args()
+    if args.subpixel_yaw and args.action not in ("track", "report"):
+        parser.error("--subpixel-yaw is for track and report")
     if args.action == "preflight":
         yaw_bound = number(args.setup_yaw_bound_deg, "--setup-yaw-bound-deg")
         offset_bound = number(args.setup_offset_bound_mm, "--setup-offset-bound-mm")
@@ -428,6 +436,9 @@ def main():
     config = json.loads(args.bounds.read_text(encoding="utf-8-sig"))
     required = ("y_bound_mm", "g_bound_mm")
     if args.action == "report":
+        yaw_method = "subpixel" if args.subpixel_yaw else "binary"
+        if config.get("yaw_method", "binary") != yaw_method:
+            raise ValueError(f"bounds.json must contain yaw bounds calibrated for yaw_method={yaw_method}")
         required += ("yaw_bound_deg", "offset_bound_mm")
     bounds = {k: number(config.get(k), k) for k in required}
     if min(bounds.values()) <= 0:
@@ -456,7 +467,7 @@ def main():
                         states[0] if states[0] == states[1] else "mixed")
         blocks.append(block)
     write_csv(args.out / "specimen_blocks.csv", blocks)
-    summary = dict(recorded_rows=len(rows), strip_count=len({r["strip_id"] for r in rows}),
+    summary = dict(recorded_rows=len(rows), strip_count=len({r["strip_id"] for r in rows}), yaw_method=yaw_method,
                    run_status=Counter(r["status"] for r in observations),
                    nominal_plan_checked=dest.exists(), by_independent_pair=blocks, bounds=bounds)
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

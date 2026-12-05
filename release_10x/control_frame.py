@@ -49,6 +49,7 @@ def measure(args):
     row = dict(source=str(args.source.resolve()), time_s=args.time,
                calibration=str(args.calibration.resolve()), radius_mm=args.radius,
                control_status="measured" if ready else "unmeasurable", reason=reason,
+               yaw_method="subpixel" if args.subpixel_yaw else "binary",
                threshold=observed["threshold"], fit_rms_mm=observed.get("fit_rms_mm", ""))
     for key, expected in reference.items():
         row[key] = observed.get(key, "")
@@ -76,6 +77,7 @@ def main():
     parser.add_argument("--radius", type=float, default=math.inf, metavar="MM",
                         help="signed reference radius; omitted or inf for a straight reference")
     parser.add_argument("--threshold", type=int, help="dark foreground threshold (default Otsu)")
+    parser.add_argument("--subpixel-yaw", action="store_true", help="Refine near-exit yaw using gray-level centroids")
     parser.add_argument("--gate-mm", type=float, default=1.5)
     parser.add_argument("--max-width-mm", type=float, default=1.3)
     try:
