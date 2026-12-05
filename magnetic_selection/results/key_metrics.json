@@ -1,0 +1,127 @@
+{
+  "coated_EI_N_m2": {
+    "T": 6.264578647395315e-12,
+    "M": 1.8793735942185942e-11
+  },
+  "D0_yaw_to_cross_deg": {
+    "T": 16.60173535401449,
+    "M": 16.8840793698891
+  },
+  "D0_passive_margin_um": {
+    "T": -48.51211939973466,
+    "M": -49.27501310480668
+  },
+  "D0_and_1mm_at_20mT": [
+    {
+      "design": "T",
+      "D_mm": 0.0,
+      "B_mT": 20.0,
+      "e_mm": 0.048,
+      "converged": true,
+      "wall_active": false,
+      "approx_margin_um": -0.4555642792801809,
+      "elasticity_margin_um": -0.4555446335189617,
+      "abs_difference_um": 1.9645761219211355e-05,
+      "rule_angle_change_deg": 0.03000342325829304,
+      "elastic_tip_yaw_deg": 1.08244151999034,
+      "rule_agrees": true
+    },
+    {
+      "design": "T",
+      "D_mm": 0.838,
+      "B_mT": 20.0,
+      "e_mm": 0.048,
+      "converged": true,
+      "wall_active": false,
+      "approx_margin_um": 68.17500893266659,
+      "elasticity_margin_um": 68.31690909045179,
+      "abs_difference_um": 0.14190015778520193,
+      "rule_angle_change_deg": 1.1432488667235583,
+      "elastic_tip_yaw_deg": 7.662182956929051,
+      "rule_agrees": true
+    },
+    {
+      "design": "M",
+      "D_mm": 0.0,
+      "B_mT": 20.0,
+      "e_mm": 0.048,
+      "converged": true,
+      "wall_active": false,
+      "approx_margin_um": -1.2184579843522032,
+      "elasticity_margin_um": -1.2184483899571399,
+      "abs_difference_um": 9.594395063150518e-06,
+      "rule_angle_change_deg": 0.03000342325829305,
+      "elastic_tip_yaw_deg": 0.5428268378777089,
+      "rule_agrees": true
+    },
+    {
+      "design": "M",
+      "D_mm": 0.838,
+      "B_mT": 20.0,
+      "e_mm": 0.048,
+      "converged": true,
+      "wall_active": false,
+      "approx_margin_um": 38.947726401173114,
+      "elasticity_margin_um": 38.98725680568685,
+      "abs_difference_um": 0.039530404513737905,
+      "rule_angle_change_deg": 1.1432488667235583,
+      "elastic_tip_yaw_deg": 4.312831478372025,
+      "rule_agrees": true
+    }
+  ],
+  "validations": 44,
+  "validations_converged": 44,
+  "validations_sign_agreements": 44,
+  "zero_field_max_difference_um": 0.00013711735843968675,
+  "near_separatrix": [
+    {
+      "design": "T",
+      "scenario": "centered",
+      "offset_um": 0.0,
+      "passive_crossing_D_mm": 0.7758166132031726,
+      "positive_20mT_crossing_D_mm": 0.6941570007921293,
+      "change_in_threshold_D_um": 81.65961241104335,
+      "sample_D_mm": 0.734986806997651,
+      "passive_elastica_margin_um": -4.2700474613074775,
+      "positive_20mT_elastica_margin_um": 5.4104648472861685,
+      "elastica_reversal_verified": true
+    },
+    {
+      "design": "T",
+      "scenario": "near_splitter",
+      "offset_um": 48.0,
+      "passive_crossing_D_mm": 0.025819061865209398,
+      "positive_20mT_crossing_D_mm": 0.021894194179962804,
+      "change_in_threshold_D_um": 3.924867685246594,
+      "sample_D_mm": 0.0238566280225861,
+      "passive_elastica_margin_um": -0.04158040428724891,
+      "positive_20mT_elastica_margin_um": 0.043856393087023104,
+      "elastica_reversal_verified": true
+    },
+    {
+      "design": "M",
+      "scenario": "centered",
+      "offset_um": 0.0,
+      "passive_crossing_D_mm": 1.1824329659748753,
+      "positive_20mT_crossing_D_mm": 0.928821805777284,
+      "change_in_threshold_D_um": 253.61116019759135,
+      "sample_D_mm": 1.0556273858760796,
+      "passive_elastica_margin_um": -8.99730627552625,
+      "positive_20mT_elastica_margin_um": 13.92352377058942,
+      "elastica_reversal_verified": true
+    },
+    {
+      "design": "M",
+      "scenario": "near_splitter",
+      "offset_um": 48.0,
+      "passive_crossing_D_mm": 0.10706504789734415,
+      "positive_20mT_crossing_D_mm": 0.09198293571829844,
+      "change_in_threshold_D_um": 15.082112179045717,
+      "sample_D_mm": 0.09952399180782129,
+      "passive_elastica_margin_um": -0.11054231496532285,
+      "positive_20mT_elastica_margin_um": 0.12745853366086246,
+      "elastica_reversal_verified": true
+    }
+  ],
+  "centered_passive_separation_um": 0.7628937050720221
+}

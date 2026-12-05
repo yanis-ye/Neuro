@@ -10,7 +10,7 @@
 | 从录像检验轨迹反转 | [软件使用说明](release_10x/软件使用.md) · [四段合成录像及分析结果](release_10x/demo_synthetic/) |
 | 开测前冻结预测，开测后判定 | [导槽出口姿态模型与判据](theory/README.md) |
 | 带到实验室电脑 | [下载实验包 ZIP](十倍静水释放实验包.zip) |
-| 看博士申请用的理论仿真计划 | [三项预研结果的计划](research_plan/理论仿真预研计划_SOP_2026-12-05.md) |
+| 看三项理论仿真 | [结果与复现命令](research_plan/README.md) · [两页英文研究预览](research_plan/Neuro_Research_Preview_2026-12-05.pdf) |
 
 ## 运行合成录像测试
 

@@ -1,0 +1,23 @@
+{
+  "station_mm": 0.162,
+  "ridge_mm": 0.05,
+  "static_threshold_radius_mm": 0.28744,
+  "transferred_pva_free_strain": 0.11354150114694739,
+  "representative_pva_equilibrium_radius_mm": 22.121135611848253,
+  "smallest_pva_equilibrium_radius_mm": 0.4756377983741462,
+  "nominal_tau_s": 0.33333333333333326,
+  "nominal_kinetics_diffusivity_m2_per_s": 3e-10,
+  "neutral_axis_lever_in_gel_thicknesses": 0.4996667777407531,
+  "margin_um_at_R0p2_q0p01": 32.06816662922235,
+  "margin_um_at_R0p2_q1": -4.497329643492538,
+  "critical_swelling_number_at_R0p2": 0.7846664491499449,
+  "phase_grid_shape": [
+    64,
+    64
+  ],
+  "phase_counts": {
+    "upper": 440,
+    "lower": 1411,
+    "turns_before_plane": 2245
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "curvature_nominal_limit_per_mm": 0.1423493582046664,
+  "curvature_cv": 0.16270935252869625,
+  "best_profile_per_mm": [
+    0.14091162609407495,
+    0.14156984316126844,
+    0.1423347756928284,
+    -0.0808343899446598,
+    -0.13232371917007982
+  ],
+  "winning_restart": 1,
+  "train_seed": 120501,
+  "test_seed": 120502,
+  "contact_seed": 120503,
+  "metrics": [
+    {
+      "design": "CMA-ES",
+      "method": "fast",
+      "first_upper": 31912,
+      "successes": 31912,
+      "n": 32768,
+      "rate": 0.973876953125,
+      "wilson95_low": 0.9720936350643409,
+      "wilson95_high": 0.9755491771048584
+    },
+    {
+      "design": "CMA-ES",
+      "method": "contact",
+      "first_upper": 54,
+      "successes": 54,
+      "n": 56,
+      "rate": 0.9642857142857143,
+      "wilson95_low": 0.8788121981950989,
+      "wilson95_high": 0.9901505748517636
+    },
+    {
+      "design": "Optimized uniform",
+      "method": "fast",
+      "first_upper": 3084,
+      "successes": 3084,
+      "n": 32768,
+      "rate": 0.0941162109375,
+      "wilson95_low": 0.0910021268995141,
+      "wilson95_high": 0.09732544897308044
+    },
+    {
+      "design": "Optimized uniform",
+      "method": "contact",
+      "first_upper": 3,
+      "successes": 3,
+      "n": 56,
+      "rate": 0.05357142857142857,
+      "wilson95_low": 0.018385781382109126,
+      "wilson95_high": 0.14607309068821533
+    },
+    {
+      "design": "Uniform T",
+      "method": "fast",
+      "first_upper": 30414,
+      "successes": 0,
+      "n": 32768,
+      "rate": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.00011721827793903778
+    },
+    {
+      "design": "Uniform T",
+      "method": "contact",
+      "first_upper": 52,
+      "successes": 0,
+      "n": 56,
+      "rate": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.06419393671876342
+    },
+    {
+      "design": "Uniform M",
+      "method": "fast",
+      "first_upper": 18186,
+      "successes": 0,
+      "n": 32768,
+      "rate": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.00011721827793903778
+    },
+    {
+      "design": "Uniform M",
+      "method": "contact",
+      "first_upper": 17,
+      "successes": 0,
+      "n": 56,
+      "rate": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.06419393671876342
+    }
+  ],
+  "contact_checks": [
+    {
+      "design": "CMA-ES",
+      "panel": "random",
+      "successes": 54,
+      "n": 56,
+      "rate": 0.9642857142857143,
+      "wilson95_low": 0.8788121981950989,
+      "wilson95_high": 0.9901505748517636,
+      "overall_agreement": 56,
+      "first_agreement": 56,
+      "both_reached_second": 54,
+      "second_agreement": 54,
+      "fine_n": 4,
+      "mesh_agreement": 4
+    },
+    {
+      "design": "CMA-ES",
+      "panel": "ridge stress",
+      "successes": 6,
+      "n": 8,
+      "rate": 0.75,
+      "wilson95_low": 0.40927543031016883,
+      "wilson95_high": 0.9285207872478909,
+      "overall_agreement": 8,
+      "first_agreement": 8,
+      "both_reached_second": 6,
+      "second_agreement": 6,
+      "fine_n": 8,
+      "mesh_agreement": 8
+    }
+  ],
+  "repeated_mesh_mm": [
+    0.075,
+    0.04
+  ],
+  "witness_contact_sample": 0
+}
