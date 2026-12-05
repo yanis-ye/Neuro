@@ -22,6 +22,10 @@ mc_power.py scores simulated sessions with these same functions.
 
 Without --contact-plan the exit-tilt rule is skipped. Output: study_verdict.json in
 the analysis folder.
+
+Before recording, use --tilt-preflight with --bounds and --contact-plan to print the
+predicted angle resolution for the frozen pairs. Both modes use the same calibrated
+yaw_bound_deg and optional setting_bound_deg in bounds.json.
 """
 
 import argparse
@@ -108,6 +112,28 @@ def arc_vs_straight(measured):
             for sid, v in by_strip.items()}
 
 
+def tilt_observation_half_width(yaw_bound, setting_bound):
+    return 2 * (yaw_bound + setting_bound)
+
+
+def tilt_preflight(predicted, yaw_bound, setting_bound=SETTING_BOUND_DEG):
+    """Check angle resolution assuming the true tilt lies inside the model interval."""
+    w = tilt_observation_half_width(yaw_bound, setting_bound)
+    pairs = []
+    for pair_id, (lo, hi) in sorted(predicted.items()):
+        # One allowance moves the actual readout low. The formal rule subtracts
+        # the same allowance from that readout before testing its sign.
+        worst_lower = lo - 2 * w
+        pairs.append(dict(pair_id=pair_id, predicted_low_deg=lo, predicted_high_deg=hi,
+                          possible_readout_low_deg=lo - w, possible_readout_high_deg=hi + w,
+                          worst_case_observed_lower_deg=worst_lower,
+                          yaw_bound_limit_deg=lo / 4 - setting_bound,
+                          guaranteed_positive=worst_lower > 0))
+    return dict(setting_bound_deg=setting_bound, yaw_bound_deg=yaw_bound,
+                observation_half_width_deg=w, required_supported_pairs=MIN_PAIRS,
+                guaranteed_positive_pairs=sum(pair["guaranteed_positive"] for pair in pairs), pairs=pairs)
+
+
 def exit_tilt(measured, planned, predicted, yaw_bound, setting_bound=SETTING_BOUND_DEG):
     """Direction-1 check per pair on the aligned releases.
 
@@ -115,6 +141,7 @@ def exit_tilt(measured, planned, predicted, yaw_bound, setting_bound=SETTING_BOU
     T minus M clearance tilt (deg) from the frozen contact plan, or None.
     """
     rows = []
+    w = tilt_observation_half_width(yaw_bound, setting_bound)
     for pair in sorted({m["pair_id"] for m in measured}):
         tilt = {}
         for grp in ("T", "M"):
@@ -124,7 +151,6 @@ def exit_tilt(measured, planned, predicted, yaw_bound, setting_bound=SETTING_BOU
         row = dict(pair_id=pair, verdict="incomplete")
         if tilt["T"] and tilt["M"]:
             obs = float(np.mean(tilt["T"]) - np.mean(tilt["M"]))
-            w = 2 * (yaw_bound + setting_bound)
             row.update(observed_T_minus_M_deg=obs, observed_low_deg=obs - w,
                        observed_high_deg=obs + w, resolved_positive=obs - w > 0)
             if predicted and pair in predicted:
@@ -139,7 +165,8 @@ def exit_tilt(measured, planned, predicted, yaw_bound, setting_bound=SETTING_BOU
     return rows
 
 
-def summarize(measured, pairs, strips, bounds, planned=None, predicted=None):
+def summarize(measured, pairs, strips, bounds, planned=None, predicted=None,
+              setting_bound=SETTING_BOUND_DEG):
     """Apply all study-level rules. Mutates measured rows (adds bend residuals)."""
     bend_residuals(measured, strips, bounds)
     bl = blocks(pairs)
@@ -166,7 +193,7 @@ def summarize(measured, pairs, strips, bounds, planned=None, predicted=None):
                            else "undecided"),
         blocks=bl, arc_by_strip=arc)
     if planned is not None:
-        tilt = exit_tilt(measured, planned, predicted, bounds["yaw_bound_deg"])
+        tilt = exit_tilt(measured, planned, predicted, bounds["yaw_bound_deg"], setting_bound)
         states = [t["verdict"] for t in tilt]
         out["exit_tilt_pairs"] = tilt
         out["exit_tilt"] = ("contradicted" if states.count("conflict") >= MIN_PAIRS else
@@ -199,32 +226,61 @@ def _parse(rows):
 def contact_plan(folder):
     planned = {r["run_id"]: float(r["setting_deg"])
                for r in AB.read_csv(folder / "contact_plan_runs.csv")}
-    predicted = {r["pair_id"]: (float(r["aligned_pred_tilt_T_minus_M_low_deg"]),
-                                float(r["aligned_pred_tilt_T_minus_M_high_deg"]))
-                 for r in AB.read_csv(folder / "contact_plan_pairs.csv")}
+    predicted = {}
+    for r in AB.read_csv(folder / "contact_plan_pairs.csv"):
+        pair = r["pair_id"]
+        lo = AB.number(r["aligned_pred_tilt_T_minus_M_low_deg"], f"{pair}: tilt lower bound")
+        hi = AB.number(r["aligned_pred_tilt_T_minus_M_high_deg"], f"{pair}: tilt upper bound")
+        if lo > hi:
+            raise ValueError(f"{pair}: tilt lower bound exceeds upper bound")
+        prev_lo, prev_hi = predicted.get(pair, (lo, hi))
+        predicted[pair] = min(lo, prev_lo), max(hi, prev_hi)
+    if not predicted:
+        raise ValueError("Contact plan has no aligned pair predictions")
     return planned, predicted
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--analysis", type=Path, required=True,
+    parser.add_argument("--tilt-preflight", action="store_true", help="print angle resolution before recording")
+    parser.add_argument("--analysis", type=Path,
                         help="folder with measurements.csv and pairs.csv")
-    parser.add_argument("--specimens", type=Path, required=True)
+    parser.add_argument("--specimens", type=Path)
     parser.add_argument("--bounds", type=Path, required=True)
     parser.add_argument("--contact-plan", type=Path,
                         help="folder written by predict_exit_plan.py before the session")
     args = parser.parse_args()
+    if args.tilt_preflight and not args.contact_plan:
+        parser.error("--tilt-preflight requires --contact-plan")
+    if not args.tilt_preflight and (args.analysis is None or args.specimens is None):
+        parser.error("--analysis and --specimens are required for the study report")
+
+    config = json.loads(args.bounds.read_text(encoding="utf-8-sig"))
+    planned = predicted = None
+    setting_bound = SETTING_BOUND_DEG
+    setting_bound_source = "bounds" if "setting_bound_deg" in config else "planned_default"
+    if args.contact_plan:
+        planned, predicted = contact_plan(args.contact_plan)
+        yaw_bound = AB.number(config.get("yaw_bound_deg"), "yaw_bound_deg")
+        setting_bound = AB.number(config.get("setting_bound_deg", SETTING_BOUND_DEG), "setting_bound_deg")
+        if yaw_bound <= 0 or setting_bound < 0:
+            raise ValueError("Require a positive yaw error bound and a nonnegative setting error bound")
+    if args.tilt_preflight:
+        result = tilt_preflight(predicted, yaw_bound, setting_bound)
+        result["setting_bound_source"] = setting_bound_source
+        print(json.dumps(result, indent=2))
+        return
+
     measured = _parse(AB.read_csv(args.analysis / "measurements.csv"))
     pairs = _parse(AB.read_csv(args.analysis / "pairs.csv"))
     strips = AB.specimens(args.specimens)
-    config = json.loads(args.bounds.read_text(encoding="utf-8-sig"))
     bounds = {k: AB.number(config.get(k), k) for k in
               ("y_bound_mm", "g_bound_mm", "yaw_bound_deg", "offset_bound_mm")}
-    planned = predicted = None
+    result = summarize(measured, pairs, strips, bounds, planned, predicted, setting_bound)
     if args.contact_plan:
-        planned, predicted = contact_plan(args.contact_plan)
-    result = summarize(measured, pairs, strips, bounds, planned, predicted)
+        result["setting_bound_deg"] = setting_bound
+        result["setting_bound_source"] = setting_bound_source
     result["bend_residuals"] = [
         {k: m.get(k) for k in ("run_id", "strip_id", "g_mm", "pred_g_low_mm",
                                "pred_g_high_mm", "g_residual_mm", "g_residual_resolved")}

@@ -33,6 +33,14 @@ python -B predict_exit_plan.py --runs ../release_10x/session_01/runs.csv --speci
 
 生成 `contact_plan` 后可按[软件使用说明](../release_10x/软件使用.md)在拍摄前检查预计效应是否可分辨。将命令中的 `session_01` 换成实际的实验目录名。
 
+若要直接检验导槽附加倾角，再检查对齐工况预测的 T−M 倾角差是否可分辨。命令读取当天的 `yaw_bound_deg`（图像读取出口角的单次误差界）和 `setting_bound_deg`（转台实际设定角的单次误差界），并在终端输出 JSON。若省略后者，程序沿用方案中假定的 0.05°，实际判定应采用独立校准值。预检与试后判定读取同一误差文件。
+
+```
+python -B study_rules.py --tilt-preflight --bounds ../release_10x/session_01/bounds.json --contact-plan ../release_10x/session_01/contact_plan
+```
+
+记 w 为两个单次误差界之和的两倍。若预测区间下界大于 w，叠加误差后的可能读数均为正。若下界大于 2w，即使出现最不利的读数，正式判定区间的下界仍为正。例如 g=0.06±0.01 mm、L=18 mm、R_T=85±0.2 mm、R_M=185±0.2 mm 时，预测下界约 0.546°。若转台界为 0.05°，图像读角界需小于约 0.086° 才有后一重保证。这一步仅检查直接倾角检验的分辨能力。尖端排序和 G 的检验沿用各自的位置误差界。
+
 12-08，`analyze_batch.py report` 之后运行全试验判定，结果写到 analysis/study_verdict.json：
 
 ```

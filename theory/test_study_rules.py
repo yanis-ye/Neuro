@@ -67,6 +67,8 @@ class RoundTrip(unittest.TestCase):
                                 "0.06", "--guide-length", "18", "--opposed-magnitude", "2.5",
                                 "--out", str(tmp / "plan")], capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stderr)
+            bounds["setting_bound_deg"] = 0.06
+            (tmp / "bounds.json").write_text(json.dumps(bounds), encoding="utf-8")
             p = subprocess.run([sys.executable, "-B", str(HERE / "study_rules.py"),
                                 "--analysis", str(tmp), "--specimens",
                                 str(tmp / "specimens.csv"), "--bounds",
@@ -75,7 +77,56 @@ class RoundTrip(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             written = json.loads((tmp / "study_verdict.json").read_text(encoding="utf-8"))
             self.assertEqual(written["exit_tilt"], "supported")
+            self.assertEqual(written["setting_bound_source"], "bounds")
+            for pair in written["exit_tilt_pairs"]:
+                self.assertAlmostEqual(pair["observed_T_minus_M_deg"] - pair["observed_low_deg"],
+                                       2 * (bounds["yaw_bound_deg"] + bounds["setting_bound_deg"]))
         self.assertEqual(direct["phenomenon"], "supported")
+
+    def test_tilt_preflight_checks_the_observed_lower_bound_for_independent_pairs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            specimens, plan, bounds = tmp / "specimens.csv", tmp / "plan", tmp / "bounds.json"
+            MC.AB.write_csv(specimens, [dict(strip_id=f"{group}{pair}", group=group,
+                                             radius_mm=radius, radius_bound_mm=0.2)
+                                        for pair in range(1, 4)
+                                        for group, radius in (("T", 85), ("M", 185))])
+            p = subprocess.run([sys.executable, "-B", str(HERE / "predict_exit_plan.py"),
+                                "--runs", str(MC.ROOT / "release_10x" / "runs.csv"),
+                                "--specimens", str(specimens), "--clearance", "0.06",
+                                "--clearance-bound", "0.01", "--guide-length", "18",
+                                "--out", str(plan)], capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            cases = ((0.15, None, 0.40, 0), (0.08, 0.05, 0.26, 3), (0.08, 0.08, 0.32, 0))
+            for yaw, setting_input, half_width, expected_count in cases:
+                with self.subTest(yaw=yaw, setting=setting_input):
+                    config = dict(yaw_bound_deg=yaw)
+                    if setting_input is not None:
+                        config["setting_bound_deg"] = setting_input
+                    bounds.write_text(json.dumps(config), encoding="utf-8")
+                    p = subprocess.run([sys.executable, "-B", str(HERE / "study_rules.py"),
+                                        "--tilt-preflight", "--bounds", str(bounds),
+                                        "--contact-plan", str(plan)], capture_output=True, text=True)
+                    self.assertEqual(p.returncode, 0, p.stderr)
+                    result = json.loads(p.stdout)
+                    self.assertEqual(result["yaw_bound_deg"], yaw)
+                    setting = 0.05 if setting_input is None else setting_input
+                    self.assertEqual(result["setting_bound_deg"], setting)
+                    source = "planned_default" if setting_input is None else "bounds"
+                    self.assertEqual(result["setting_bound_source"], source)
+                    self.assertAlmostEqual(result["observation_half_width_deg"], half_width)
+                    self.assertEqual(result["required_supported_pairs"], 2)
+                    self.assertEqual(result["guaranteed_positive_pairs"], expected_count)
+                    self.assertEqual([row["pair_id"] for row in result["pairs"]], ["P1", "P2", "P3"])
+                    for row in result["pairs"]:
+                        low, high = row["predicted_low_deg"], row["predicted_high_deg"]
+                        self.assertAlmostEqual(low, 0.54568, places=5)
+                        self.assertAlmostEqual(high, 0.65187, places=5)
+                        self.assertAlmostEqual(row["possible_readout_low_deg"], low - half_width)
+                        self.assertAlmostEqual(row["possible_readout_high_deg"], high + half_width)
+                        self.assertAlmostEqual(row["worst_case_observed_lower_deg"], low - 2 * half_width)
+                        self.assertAlmostEqual(row["yaw_bound_limit_deg"], low / 4 - setting)
+                        self.assertEqual(row["guaranteed_positive"], bool(expected_count))
 
 
 class Rules(unittest.TestCase):
