@@ -17,6 +17,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from analyze_batch import OPPOSED_DEG
+
 
 HERE = Path(__file__).resolve().parent
 FPS = 24
@@ -159,9 +161,17 @@ def write_inputs(folder):
     return cal, bounds, spec
 
 
+def opposed_shifts():
+    """Distal-only shifts of the opposed T release at the planned magnitude: one makes
+    the data contradict the predicted reversal (opposed gap +0.274 mm), one leaves the
+    gap within 0.001 mm of zero. At +-1.5 deg they are 0.48 and 0.205 mm."""
+    gap = float(curve_y(10, 85, -OPPOSED_DEG, 0.23) - curve_y(10, 185, OPPOSED_DEG, 0.23))
+    return {'Tshift': round(0.274 - gap, 3), 'Ttie': round(-0.001 - gap, 3)}
+
+
 def primary_conditions(tight_opposed='Tminus'):
     return [('T',85,0,'Tzero'), ('M',185,0,'Mzero'),
-            ('T',85,-1.5,tight_opposed), ('M',185,1.5,'Mplus')]
+            ('T',85,-OPPOSED_DEG,tight_opposed), ('M',185,OPPOSED_DEG,'Mplus')]
 
 
 def manifest_row(run, group, yaw):
@@ -349,13 +359,60 @@ class ReleaseVideoTests(unittest.TestCase):
                 self.assertFalse((out/'trial.json').exists())
 
     def test_yaw_is_independent_of_distal_shape(self):
-        baseline = self.track('Tminus', 85, -1.5)
-        altered = self.track('Tshift', 85, -1.5, shift=0.48)
-        self.check_coordinates(baseline, 85, -1.5, 0.23)
-        self.check_coordinates(altered, 85, -1.5, 0.23, 0.48)
+        shift = opposed_shifts()['Tshift']
+        baseline = self.track('Tminus', 85, -OPPOSED_DEG)
+        altered = self.track('Tshift', 85, -OPPOSED_DEG, shift=shift)
+        self.check_coordinates(baseline, 85, -OPPOSED_DEG, 0.23)
+        self.check_coordinates(altered, 85, -OPPOSED_DEG, 0.23, shift)
         self.assertAlmostEqual(altered['yaw_deg'], baseline['yaw_deg'], delta=0.20)
-        self.assertAlmostEqual(altered['y10_mm'] - baseline['y10_mm'], 0.48,
+        self.assertAlmostEqual(altered['y10_mm'] - baseline['y10_mm'], shift,
                                delta=0.035)
+
+    def test_subpixel_yaw_preserves_holdout_and_requires_matching_calibration(self):
+        yaw = -OPPOSED_DEG
+        binary = self.track('Tminus', 85, yaw)
+        self.assertEqual(binary['settings']['yaw_method'], 'binary')
+        manifest = self.root/'subpixel-runs.csv'
+        write_rows(manifest, RUN_FIELDS, [manifest_row('Tminus', 'T', yaw)])
+        out = self.root/'subpixel-analysis'
+        inputs = ['--runs', manifest, '--out', out]
+        proc = run_cli('analyze_batch.py', 'track', *inputs, '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        trial = json.loads((out/'tracks'/'Tminus'/'trial.json').read_text(encoding='utf-8'))
+        self.assertEqual(trial['settings']['yaw_method'], 'subpixel')
+        self.assertEqual(trial['status'], 'ok', trial)
+        self.assertAlmostEqual(trial['yaw_deg'], yaw, delta=0.25)
+        self.assertNotEqual(trial['yaw_deg'], binary['yaw_deg'])
+        for key in ('frame', 'y0_mm', 'y5_mm', 'y10_mm', 'g_mm', 'e_mm'):
+            self.assertEqual(trial[key], binary[key], key)
+
+        control = self.root/'subpixel-control'
+        proc = run_cli('control_frame.py', self.root/'Tminus.avi', '--calibration', self.cal,
+                       '--out', control, '--yaw', yaw, '--offset', 0.23, '--radius', 85,
+                       '--time', trial['time_s'], '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        measured, = read_rows(control/'control.csv')
+        self.assertEqual(measured['yaw_method'], 'subpixel')
+        self.assertLess(abs(float(measured['error_yaw_deg'])), 0.25)
+
+        report = ['report', *inputs, '--specimens', self.spec]
+        proc = run_cli('analyze_batch.py', *report, '--bounds', self.bounds, '--subpixel-yaw')
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn('yaw_method=subpixel', proc.stderr)
+        self.assertFalse((out/'measurements.csv').exists())
+
+        bounds = self.root/'subpixel-bounds.json'
+        bounds.write_text(json.dumps(dict(BOUNDS, yaw_method='subpixel')), encoding='utf-8')
+        proc = run_cli('analyze_batch.py', *report, '--bounds', bounds, '--subpixel-yaw')
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        measured, = read_rows(out/'measurements.csv')
+        self.assertEqual(measured['status'], 'ok', measured)
+        self.assertEqual(float(measured['yaw_deg']), trial['yaw_deg'])
+
+        proc = run_cli('analyze_batch.py', *report, '--bounds', self.bounds)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        mismatched, = read_rows(out/'measurements.csv')
+        self.assertEqual(mismatched['status'], 'yaw_method_mismatch_rerun_tracking', mismatched)
 
     def test_ambiguous_incomplete_and_short_releases_are_rejected(self):
         for mode in ('ambiguous', 'short', 'early', 'no_approach', 'unsettled_bend'):
@@ -373,7 +430,7 @@ class ReleaseVideoTests(unittest.TestCase):
     def primary_rows(self, tight_opposed='Tminus'):
         rows = []
         for group, radius, yaw, run in primary_conditions(tight_opposed):
-            shift = {'Tshift':0.48, 'Ttie':0.205}.get(run, 0.0)
+            shift = opposed_shifts().get(run, 0.0)
             trial = self.track(run, radius, yaw, shift=shift)
             self.assertEqual(trial['status'], 'ok', trial)
             rows.append(manifest_row(run, group, yaw))
@@ -398,6 +455,84 @@ class ReleaseVideoTests(unittest.TestCase):
         pair = self.report(self.primary_rows())
         self.assertEqual(pair['endpoint_verdict'], 'reversal', pair)
         self.assertEqual(pair['bend_verdict'], 'retained', pair)
+
+    def test_preflight_resolves_reversal_only_with_tight_setup_bounds(self):
+        manifest = self.root/'preflight-runs.csv'
+        rows = [dict(manifest_row('planned-'+run, group, yaw),
+                     review='pending', hold_from_frame='', notes='')
+                for group, _, yaw, run in primary_conditions()]
+        write_rows(manifest, RUN_FIELDS, rows)
+        bounds = self.root/'preflight-bounds.json'
+        bounds.write_text(json.dumps({k: BOUNDS[k] for k in ('y_bound_mm', 'g_bound_mm')}),
+                          encoding='utf-8')
+        out = self.root/'preflight'
+        args = ['preflight', '--runs', manifest, '--specimens', self.spec,
+                '--bounds', bounds, '--out', out, '--setup-offset-bound-mm', 0.02]
+        for yaw_bound, verdict in [(0.15, 'reversal'), (1.6, 'unresolved')]:
+            with self.subTest(yaw_bound=yaw_bound):
+                proc = run_cli('analyze_batch.py', *args, '--setup-yaw-bound-deg', yaw_bound)
+                self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+                pair, = read_rows(out/'preflight_pairs.csv')
+                self.assertEqual((pair['pair_id'], pair['reload']), ('P1', '1'))
+                self.assertEqual(pair['pose_source'], 'nominal')
+                self.assertEqual(pair['endpoint_verdict'], verdict, pair)
+                self.assertEqual(pair['bend_verdict'], 'retained', pair)
+                self.assertAlmostEqual(float(pair['aligned_delta_mm']), 0.320, places=3)
+                self.assertAlmostEqual(float(pair['opposed_delta_mm']), -0.556, places=3)
+                self.assertGreater(float(pair['opposed_g_low_mm']), 0)
+                if verdict == 'reversal':
+                    self.assertGreater(float(pair['aligned_low_mm']), 0)
+                    self.assertLess(float(pair['opposed_high_mm']), 0)
+                else:
+                    self.assertLess(float(pair['opposed_low_mm']), 0)
+                    self.assertGreater(float(pair['opposed_high_mm']), 0)
+        self.assertFalse((out/'tracks').exists())
+
+    def test_preflight_uses_frozen_contact_poses_for_the_full_design(self):
+        manifest = HERE/'runs.csv'
+        specimens = self.root/'contact-specimens.csv'
+        strips = read_rows(HERE/'specimens.csv')
+        for strip in strips:
+            strip.update(radius_mm={'T': 85, 'M': 185}[strip['group']], radius_bound_mm=0.2)
+        write_rows(specimens, list(strips[0]), strips)
+        contact = self.root/'contact-poses'
+        inputs = ['--runs', manifest, '--specimens', specimens]
+        proc = run_cli('../theory/predict_exit_plan.py', *inputs, '--clearance', 0.06,
+                       '--clearance-bound', 0.01, '--guide-length', 18, '--out', contact)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        self.assertEqual(len(read_rows(contact/'contact_plan_runs.csv')), 36)
+        out = self.root/'contact-preflight'
+        args = ['preflight', *inputs, '--bounds', self.bounds, '--out', out,
+                '--setup-yaw-bound-deg', 0.15, '--setup-offset-bound-mm', 0.02,
+                '--contact-plan', contact]
+        proc = run_cli('analyze_batch.py', *args)
+        self.assertEqual(proc.returncode, 0, proc.stdout+proc.stderr)
+        report = out/'preflight_pairs.csv'
+        results = read_rows(report)
+        self.assertEqual({(r['pair_id'], r['reload']) for r in results},
+                         {(f'P{pair}', str(reload)) for pair in range(1, 4) for reload in (1, 2)})
+        frozen = {(r['pair_id'], r['reload']): r for r in read_rows(contact/'contact_plan_pairs.csv')}
+        self.assertEqual(len(results), len(frozen))
+        for result in results:
+            reference = frozen[result['pair_id'], result['reload']]
+            self.assertEqual(result['pose_source'], 'contact_plan')
+            self.assertEqual((result['endpoint_verdict'], result['bend_verdict']),
+                             ('reversal', 'retained'), result)
+            for condition in ('aligned', 'opposed'):
+                self.assertAlmostEqual(float(result[f'{condition}_delta_mm']),
+                                       float(reference[f'{condition}_pred_dy_mm']), places=8)
+                self.assertLess(float(result[f'{condition}_low_mm']),
+                                float(reference[f'{condition}_pred_dy_low_mm']))
+                self.assertGreater(float(result[f'{condition}_high_mm']),
+                                   float(reference[f'{condition}_pred_dy_high_mm']))
+        self.assertFalse((out/'tracks').exists())
+
+        original = report.read_bytes()
+        strips[0]['radius_mm'] = 86
+        write_rows(specimens, list(strips[0]), strips)
+        proc = run_cli('analyze_batch.py', *args)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertEqual(report.read_bytes(), original)
 
     def test_published_tracks_work_after_checkout_and_reject_changed_video(self):
         shipped = HERE/'demo_synthetic'

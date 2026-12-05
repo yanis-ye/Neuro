@@ -1,0 +1,11 @@
+family,panel,n,fast_correct,ridge_correct,fallback_mm,flagged_for_contact,fast_errors_flagged,correct_with_contact_fallback
+Segmented,random,162,162,146,0.075,53,0,162
+Segmented,ridge stress,20,20,18,0.075,6,0,20
+Optimized uniform,random,3,3,2,0.075,3,0,3
+Optimized uniform,ridge stress,5,5,5,0.075,5,0,5
+Uniform T,random,52,52,52,0.075,0,0,52
+Uniform T,ridge stress,6,6,6,0.075,0,0,6
+Uniform M,random,17,17,17,0.075,0,0,17
+Uniform M,ridge stress,8,5,8,0.075,4,3,8
+All families,random,234,234,217,0.075,56,0,234
+All families,ridge stress,39,36,37,0.075,15,3,39

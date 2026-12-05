@@ -75,10 +75,32 @@ class Plane:
                                    borderMode=cv2.BORDER_CONSTANT, borderValue=255)
 
 
+def exit_window(x):
+    return (x >= 0.3-1e-8) & (x <= 3.0+1e-8)
+
+
+def subpixel_exit(gray, plane, x, y, thickness):
+    """Refine near-exit center points using a local gray-level centroid."""
+    half = math.ceil(np.median(thickness) / 2) + 3
+    u = np.rint(plane.u0 + x * plane.scale).astype(int)
+    center = np.rint(plane.v0 - y * plane.scale).astype(int)
+    _, v1, _, v2 = plane.bounds
+    valid = (center - half - 10 >= v1) & (center + half + 10 <= v2)
+    v, u = center[valid, None], u[valid, None]
+    band = v + np.arange(-half, half + 1)
+    flanks = v + np.r_[np.arange(-half - 10, -half - 3), np.arange(half + 4, half + 11)]
+    baseline = np.median(gray[flanks, u], axis=1, keepdims=True)
+    weights = np.maximum(baseline - gray[band, u], 0)
+    mass = weights.sum(axis=1)
+    usable = (mass > 0) & (weights.max(axis=1) >= 10)
+    y_refined = (plane.v0 - (weights[usable] * band[usable]).sum(axis=1) / mass[usable]) / plane.scale
+    return x[valid][usable], y_refined
+
+
 def near_exit(x, y):
     # A quadratic absorbs the leading curvature term. No downstream section
     # (5 or 10 mm) enters this estimate of the tangent at the outlet.
-    mask = (x >= 0.3-1e-8) & (x <= 3.0+1e-8)
+    mask = exit_window(x)
     xx, yy = x[mask], y[mask]
     if len(xx) < 8 or xx[-1]-xx[0] < 2.5:
         return {}
@@ -152,7 +174,12 @@ def trace(gray, plane, args):
         row["e_mm"] = row["y0_mm"]
     if all(f"y{s}_mm" in row for s in (0,5,10)):
         row["g_mm"] = row["y10_mm"] - 2*row["y5_mm"] + row["y0_mm"]
-    row.update(near_exit(x,y))
+    if getattr(args, "subpixel_yaw", False):
+        near = exit_window(x)
+        if np.any(near):
+            row.update(near_exit(*subpixel_exit(gray, plane, x[near], y[near], thickness[near])))
+    else:
+        row.update(near_exit(x, y))
     return row, (x, y)
 
 
@@ -296,6 +323,7 @@ def analyze(cap, frame0, fps, plane, args):
                     hold_from_frame=args.hold_from_frame,
                     status_counts=dict(Counter(row["status"] for row in rows)),
                     settings=dict(stride=args.stride, threshold=args.threshold, hold_s=args.hold_s,
+                                  yaw_method="subpixel" if args.subpixel_yaw else "binary",
                                   settle_range_mm=args.settle_range_mm, gate_mm=args.gate_mm,
                                   max_width_mm=args.max_width_mm, max_fit_rms_mm=args.max_fit_rms_mm,
                                   backtrack_mm=args.backtrack_mm,
@@ -367,6 +395,7 @@ def main():
     parser.add_argument("--sample", type=float, metavar="SECONDS", help="Save a raw frame and optional rectification preview")
     parser.add_argument("--stride", type=int, default=1)
     parser.add_argument("--threshold", type=int, help="Dark-foreground intensity cutoff (default Otsu per frame)")
+    parser.add_argument("--subpixel-yaw", action="store_true", help="Refine near-exit yaw using gray-level centroids")
     parser.add_argument("--hold-s", type=float, default=0.25)
     parser.add_argument("--hold-from-frame", type=int, metavar="INDEX", help="First frame at or after independently observed feed stop (zero-based)")
     parser.add_argument("--backtrack-mm", type=float, default=0.30, help="Reject a pre-selection pullback exceeding this distance from the tracked maximum")
