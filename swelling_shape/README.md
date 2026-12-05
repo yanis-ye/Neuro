@@ -31,7 +31,7 @@
 ```powershell
 python -m swelling_shape.run
 python -m unittest discover -s swelling_shape -v
-python -m swelling_shape.run --pva-model "E:/科学研究/UCLA/Salt-induced Polymer Phase Separation/swelling_solver.py"
+python -m swelling_shape.run --pva-model "<PVA 求解器所在目录>/swelling_solver.py"
 ```
 
 默认命令重算 CSV、JSON 与 PNG，`--output` 可指定其他输出目录。最后一条命令额外调用本地 PVA API，核对平衡值可以复现。

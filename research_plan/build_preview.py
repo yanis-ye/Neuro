@@ -95,19 +95,25 @@ def draw_preview(preview):
         "This motivates redistributing curvature along the probe and adding a local moment or time-dependent curvature.", 624)
     preview.rule(y - 14)
     y -= 39
-    preview.section("01", "Inverse design across two bifurcations", y)
+    preview.section("01", "A sign-change rule for alternating branches", y)
     y = preview.text(
-        "CMA-ES optimized a five-segment profile for the upper branch at the first fork and the lower branch at the "
-        "second in a stylized planar tree. On 56 held-out contact solves per design, the selected profile reached the "
-        "target in 54 cases (96.4%, 95% Wilson interval 87.9-99.0%). The separately optimized uniform profile reached "
-        "it in 3 cases (5.4%, 1.8-14.6%). Both measured-radius baselines reached it in 0 cases.",
-        y - 12)
-    y = preview.figure("inverse_design/results/inverse_design.png", y - 12, 224)
+        "In a stylized planar tree whose target turns up at the first fork and down at the second, the tip's lateral "
+        "position at each splitter is, to first order, the first moment of the intrinsic curvature over the free length. "
+        "A five-segment CMA-ES search converged to the curvature bound with one sign change, and a two-parameter profile "
+        "reproduces it: maximum curvature over the distal 1.50-1.84 mm, reversed beyond, reaches the target in 97.5% of "
+        "32,768 screened poses (CMA-ES 97.4%). Beyond 1.86 mm, a limit set in closed form by the second splitter, the "
+        "second stage fails. Once the first fork is passed the second always succeeds, so the rate is set by how far the "
+        "curvature bound exceeds the outlet-pose scatter: 92.8% at the mean curvature of the 25 µm design. Contact solves "
+        "on 56 independent poses agreed with the fast rule in every case.",
+        y - 12, size=9.6, leading=12.8)
+    y = preview.figure("inverse_design/results/switch_rule.png", y - 10, 206)
     y = preview.text(
-        "Fig. 1. Two-stage geometry and the optimized intrinsic curvature, simulated target-route fractions "
-        "with Monte Carlo intervals, and sensitivity to manufacturing scatter. The intervals describe sampling under "
-        "the chosen noise scenario. Near the second splitter, some benchmark poses require the contact calculation.",
-        y - 8, size=8.2, leading=11, color=MUTED)
+        "Fig. 1. (A) Two-stage geometry with a contact-solved route for the CMA-ES profile; shading marks the "
+        "closed-form window in which the sign change leaves the first stage untouched. (B) Fast-screen target fraction "
+        "versus the sign-change position at the S6 curvature bound; the dashed curve re-reads the second stage along the "
+        "inclined guide, which moves the upper edge from 1.86 to 1.99 mm. (C) Best fraction versus the curvature bound. "
+        "Pose noise is an uncalibrated scenario, so the fractions compare designs rather than predict success.",
+        y - 7, size=8.0, leading=10.6, color=MUTED)
     panel_top = min(170, y - 18)
     page.setFillColor(PANEL)
     page.roundRect(LEFT, panel_top - 70, CONTENT_WIDTH, 70, 7, fill=1, stroke=0)
