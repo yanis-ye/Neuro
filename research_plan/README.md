@@ -7,7 +7,7 @@ python -m pip install -r research_plan/requirements.txt
 python -B research_plan/run_theory_stage.py --test --with-pdf
 ```
 
-新增模块：[Q1/Q2 退距与姿态容差](../setback_design/README.md)、[Q3/Q4 损失与机制筛选](../design_screening/README.md)、[公开力学理论基准](../mechanics_benchmarks/README.md)、[Q5 三至四级局部导引](../inverse_design/README.md)。下文为此前三项研究的原有记录；新报告不沿用原计划中未经证实的 230/230、流动可忽略或 Fig. 2E 验证退距的说法。
+新增模块：[Q1/Q2 退距与姿态容差](../setback_design/README.md)、[Q3/Q4 损失与机制筛选](../design_screening/README.md)、[公开力学理论基准](../mechanics_benchmarks/README.md)、[Q5 三至四级局部导引](../inverse_design/README.md)。复审时从项目文件同步了四个早先模块：[branch_selection_contact](../branch_selection_contact/README.md)（230 例选支规则对接触求解全部一致，已在仓库内重跑复现）、[flow_loading](../flow_loading/README.md)、[viscoelastic_recovery](../viscoelastic_recovery/README.md)、[theory_roll_width](../theory_roll_width/README.md)。下文为此前三项研究的原有记录；新报告不使用 Fig. 2E 计数验证退距，也不把流动当作已证明可忽略。
 
 计算考察预曲率、外加磁力矩和出口后溶胀如何改变分叉前的探针形状。比较对象是同一个明确给出尺寸的平面分岔算例。涉及两级分叉、事先指定路径或链式接触时，各模块给出了额外的几何假设。
 
@@ -40,4 +40,4 @@ python -B research_plan/run_theory_stage.py --test --with-pdf
 
 40 件探针的数据来自对已发表补图的重读。制造误差的基线可追溯到 [逐件拟合](../figureS6/fits.csv)。计算几何、装夹姿态噪声、磁性层和溶胀双层参数是情景输入。到达比例是对所列抽样分布的条件估计，磁场和曲率阈值取决于几何、长度、材料和边界条件。台架标定模板和 36 次释放计划见[台架手册](../release_10x/台架操作手册.md)。
 
-本地已含 PR #1 的提交历史和原 PR #2 的计划文档。原计划提到的 `branch_selection`、`flow_loading`、`viscoelastic_recovery` 和 `theory_roll_width` 历史模块未出现在已检查的 GitHub 分支或本地历史。本轮在 `branch_selection` 中建立了可复现的平面分岔和接触基线。黏弹性曲率损失范围在溶胀比较中作为情景输入；涉及流动和三维分岔的结论留待相应数据检验。
+本地已含 PR #1 的提交历史和原 PR #2 的计划文档。原计划提到的 `branch_selection`、`flow_loading`、`viscoelastic_recovery` 和 `theory_roll_width` 历史模块当时未出现在已检查的 GitHub 分支或本地历史，本轮在 `branch_selection` 中建立了可复现的平面分岔和接触基线。复审时已从项目文件同步这四个模块；原 `branch_selection` 与本轮新建的同名包冲突，改名为 `branch_selection_contact`，代码与结果未改。黏弹性曲率损失范围在溶胀比较中作为情景输入；涉及流动和三维分岔的结论留待相应数据检验。

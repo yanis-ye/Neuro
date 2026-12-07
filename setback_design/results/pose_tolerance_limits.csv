@@ -1,0 +1,6 @@
+free_axis,limit,limit_unit,fixed_offset_bound_um,fixed_yaw_bound_deg,fixed_roll_bound_deg,collapse_D_mm,wall_certified_at_limit
+offset,5.31882733210746,um,,0.0,0.0,0.9326570313183405,True
+yaw,0.27723790678746546,deg,0.0,,0.0,0.9326892687572825,True
+roll,36.05828319578963,deg,0.0,0.0,,0.9958644531173126,True
+offset,3.0118522223270725,um,,0.1,10.0,0.937314244407424,True
+yaw,0.15252061488339483,deg,2.0,,10.0,0.937319965214995,True

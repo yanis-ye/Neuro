@@ -267,6 +267,65 @@
       }
     }
   },
+  "guard_noise_limits": {
+    "alternate_3": {
+      "robust": {
+        "scale": 0.9820868869425812,
+        "curvature_scale_halfwidth": 0.09820868869425813,
+        "offset_halfwidth_um": 4.910434434712906,
+        "yaw_halfwidth_deg": 0.4910434434712906
+      },
+      "robust_neighbor": {
+        "scale": 0.9294829003460451,
+        "curvature_scale_halfwidth": 0.09294829003460452,
+        "offset_halfwidth_um": 4.647414501730226,
+        "yaw_halfwidth_deg": 0.46474145017302254
+      }
+    },
+    "same_3": {
+      "robust": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      },
+      "robust_neighbor": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      }
+    },
+    "alternate_4": {
+      "robust": {
+        "scale": 0.9820868869425812,
+        "curvature_scale_halfwidth": 0.09820868869425813,
+        "offset_halfwidth_um": 4.910434434712906,
+        "yaw_halfwidth_deg": 0.4910434434712906
+      },
+      "robust_neighbor": {
+        "scale": 0.9240063327786524,
+        "curvature_scale_halfwidth": 0.09240063327786524,
+        "offset_halfwidth_um": 4.620031663893262,
+        "yaw_halfwidth_deg": 0.4620031663893262
+      }
+    },
+    "same_4": {
+      "robust": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      },
+      "robust_neighbor": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      }
+    }
+  },
+  "guard_noise_limits_meaning": "largest common multiple of the (10% curvature, 5 um offset, 0.5 deg yaw) box for which the optimized worst margin still reaches the 5 um guard",
   "counterexample": {
     "signs": [
       1,

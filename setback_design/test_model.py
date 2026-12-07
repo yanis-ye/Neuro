@@ -12,7 +12,7 @@ from setback_design.model import (
     critical_setback, maximum_radius, projected_tip, pose_critical_setback,
     bounded_tip_interval, upper_roll_interval, s6_groups, specimen_interval,
     equal_margin_optimum, gaussian_tolerance,
-    passive_contact_setback,
+    passive_contact_setback, pose_tolerance_limit,
 )
 
 
@@ -91,6 +91,25 @@ class SetbackRules(unittest.TestCase):
                 else:
                     self.assertLess(high,.05)
         self.assertFalse(specimen_interval(groups,yaw_bound_deg=1.)["nonempty"])
+
+    def test_tolerance_limits_invert_the_pose_boxes(self):
+        groups=s6_groups()
+        alone=pose_tolerance_limit(groups,"offset")
+        # With offset alone, the window closes when the bound equals the best worst-specimen margin.
+        weakest=equal_margin_optimum(max(groups["T"]["radii_mm"]),min(groups["M"]["radii_mm"]))
+        self.assertAlmostEqual(alone["limit"]*1e3,weakest["minimum_margin_um"],places=6)
+        self.assertAlmostEqual(alone["collapse_D_mm"],weakest["setback_mm"],places=5)
+        for axis,fixed in (("yaw",{}),("roll",{}),("offset",dict(yaw_bound_deg=.1,roll_bound_deg=10.))):
+            found=pose_tolerance_limit(groups,axis,**fixed)
+            key=dict(offset="offset_bound_mm",yaw="yaw_bound_deg",roll="roll_bound_deg")[axis]
+            inside=specimen_interval(groups,**{**fixed,key:.999*found["limit"]})
+            outside=specimen_interval(groups,**{**fixed,key:1.001*found["limit"]})
+            self.assertTrue(inside["nonempty"])
+            self.assertFalse(outside["nonempty"])
+        # The published box rows must agree with the inverted limit.
+        combined=pose_tolerance_limit(groups,"offset",yaw_bound_deg=.1,roll_bound_deg=10.)["limit"]
+        self.assertGreater(combined,.002)
+        self.assertLess(combined,.005)
 
     def test_splitter_interval_does_not_imply_wall_clearance(self):
         groups={"T":{"radii_mm":[1.]},"M":{"radii_mm":[100.]}}

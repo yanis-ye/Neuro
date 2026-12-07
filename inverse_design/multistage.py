@@ -255,6 +255,27 @@ def validate_local_stage(length,sign,ridge,edges,profile,linear_margin,offset=0.
     return row,free,states
 
 
+def guard_noise_scale(r, edges, bound, base=(.1,.005,.5), neighbor_gradient=None):
+    """Largest common multiple s of the base box (scale, offset mm, yaw deg) that keeps the guard.
+
+    Inverts the pass/fail robust check: for boxes s*base the optimized worst
+    margin equals GUARD_MM at the returned s. Margin falls monotonically with s
+    because larger boxes contain smaller ones. None if even nominal misses it.
+    """
+    def margin(s):
+        return optimize(r,edges,bound,corners(*(s*np.asarray(base))),neighbor_gradient)["margin"]
+    if margin(0.) < GUARD_MM:
+        return None
+    high=1.
+    while margin(high) >= GUARD_MM:
+        high*=2
+        if high*base[0] >= 1:
+            return dict(scale=None,note="guard kept up to the largest valid curvature-scale box")
+    s=brentq(lambda value: margin(value)-GUARD_MM,0.,high,xtol=1e-10)
+    return dict(scale=float(s),curvature_scale_halfwidth=float(s*base[0]),
+                offset_halfwidth_um=float(1e3*s*base[1]),yaw_halfwidth_deg=float(s*base[2]))
+
+
 def write_csv(path,rows):
     fields=list(dict.fromkeys(k for row in rows for k in row))
     with path.open("w",encoding="utf-8",newline="") as handle:
@@ -351,6 +372,9 @@ def run(output=OUTPUT):
             validation.append(row)
             heading+=sign*np.deg2rad(20.)
             origin=ridge+.30*np.array([np.cos(heading),np.sin(heading)])
+    guard_limits={name:dict(robust=guard_noise_scale(route(*definitions[name]),edges,bound),
+                            robust_neighbor=guard_noise_scale(route(*definitions[name]),edges,bound,neighbor_gradient=.6))
+                  for name in definitions}
     spacing,thresholds=spacing_study(bound)
     counter=route([1.,1.5,2.],[1,-1,1],offsets=[0.,-.2,0.])
     counter_profile=np.full(len(edges)-1,.08)
@@ -361,6 +385,9 @@ def run(output=OUTPUT):
     result=dict(curvature_bound_per_mm=bound,curvature_bound_source="maximum included reciprocal S6 fitted radius",
                 grid_step_mm=.2,guard_mm=GUARD_MM,robust_scale_halfwidth=.1,robust_offset_halfwidth_mm=.005,
                 robust_yaw_halfwidth_deg=.5,local_tube_halfwidth_mm=HALF_WIDTH_MM,designs=summary,
+                guard_noise_limits=guard_limits,
+                guard_noise_limits_meaning="largest common multiple of the (10% curvature, 5 um offset, 0.5 deg yaw) "
+                "box for which the optimized worst margin still reaches the 5 um guard",
                 counterexample=dict(signs=[1,-1,1],lengths_mm=[1.,1.5,2.],offsets_mm=[0.,-.2,0.],
                                     constant_curvature_per_mm=.08,sign_changes=0,
                                     signed_margins_mm=signed_margins(counter_profile,counter,edges).tolist()),

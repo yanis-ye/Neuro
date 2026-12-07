@@ -17,7 +17,7 @@ from branch_selection.y_channel import channel_walls
 from branch_selection.branch_rules import CARINA_X_MM, CARINA_Y_MM
 from .model import (critical_setback, maximum_radius, projected_tip, s6_groups,
                     equal_margin_optimum, specimen_interval, gaussian_tolerance,
-                    upper_roll_interval, passive_contact_setback)
+                    upper_roll_interval, passive_contact_setback, pose_tolerance_limit)
 
 HERE = Path(__file__).resolve().parent
 
@@ -99,6 +99,20 @@ def run(output=None):
     for e, yaw, roll in ((0.,0.,0.), (.002,.1,10.), (.005,.1,10.), (0.,.2,0.), (.005,.2,20.), (0.,.5,0.)):
         bounds.append(dict(offset_bound_um=e*1e3, yaw_bound_deg=yaw, roll_bound_deg=roll,
                            **specimen_interval(groups,offset_bound_mm=e,yaw_bound_deg=yaw,roll_bound_deg=roll)))
+    limits = []
+    for axis, fixed in (("offset", {}), ("yaw", {}), ("roll", {}),
+                        ("offset", dict(yaw_bound_deg=.1, roll_bound_deg=10.)),
+                        ("yaw", dict(offset_bound_mm=.002, roll_bound_deg=10.))):
+        found = pose_tolerance_limit(groups, axis, **fixed)
+        scale = 1e3 if axis == "offset" else 1.
+        limits.append(dict(free_axis=axis,
+                           limit=found["limit"]*scale if found["limit"] is not None else None,
+                           limit_unit="um" if axis == "offset" else "deg",
+                           fixed_offset_bound_um=None if found["offset_bound_mm"] is None else found["offset_bound_mm"]*1e3,
+                           fixed_yaw_bound_deg=found["yaw_bound_deg"],
+                           fixed_roll_bound_deg=found["roll_bound_deg"],
+                           collapse_D_mm=found["collapse_D_mm"],
+                           wall_certified_at_limit=found["wall_certified_at_limit"]))
     a0, d0 = CARINA_Y_MM, CARINA_X_MM
     sensitivity = []
     for a in (.040,.050,.0503,.060):
@@ -159,9 +173,14 @@ def run(output=None):
                 finest=next(r for r in nonlinear if r["case"]==coarse["case"] and r["segments"]==64)
                 if finest["converged"]:
                     stress_refinements.append(abs(fine["contact_margin_um"]-finest["contact_margin_um"]))
+    zero_setback=dict(D_mm=0.,T_tip_um=projected_tip(0.,kt)*1e3,M_tip_um=projected_tip(0.,km)*1e3,
+                      splitter_um=a0*1e3,meaning="mean-curvature free arcs at the splitter station with the outlet at the fork")
+    zero_setback["T_minus_M_um"]=zero_setback["T_tip_um"]-zero_setback["M_tip_um"]
     summary=dict(baseline_geometry=dict(a_mm=a0,d0_mm=d0,source="existing stylized repository geometry"),
+                 zero_setback_tips=zero_setback,
                  groups=groups,conventions=optima,all_40_nominal_open_interval=all40,
                  all_40_maximin=worst_optimum,gaussian_tolerance_optima=gaussian_optima,
+                 pose_tolerance_limits=limits,
                  curvature_only_standardized_optimum=standardized,
                  T_roll_at_D1_examples=[dict(convention=conv,a_mm=a,
                                              **upper_roll_interval(groups["T"][conv],1.,a_mm=a))
@@ -176,13 +195,14 @@ def run(output=None):
                                 max_stress_48_to_64_change_um=max(stress_refinements)),
                  scope="Exact projected planar free arcs, deterministic specimen bounds, and conditional linear Gaussian tolerances; no empirical success rate, anatomical fit or Fig.2E validation.")
     for filename, rows in (("specimens.csv",specimens),("radius_conventions.csv",conventions),
-                           ("bounded_pose_intervals.csv",bounds),("geometry_sensitivity.csv",sensitivity),
+                           ("bounded_pose_intervals.csv",bounds),("pose_tolerance_limits.csv",limits),
+                           ("geometry_sensitivity.csv",sensitivity),
                            ("margin_curves.csv",curves),("gaussian_tolerances.csv",tolerances),
                            ("nonlinear_checks.csv",nonlinear)):
         write_csv(output/filename,rows)
     (output/"summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     plot(output,groups,curves,tolerances,summary)
-    print(json.dumps({key:summary[key] for key in ("all_40_nominal_open_interval","all_40_maximin", "gaussian_tolerance_optima","nonlinear")},indent=2))
+    print(json.dumps({key:summary[key] for key in ("all_40_nominal_open_interval","all_40_maximin", "gaussian_tolerance_optima","pose_tolerance_limits","nonlinear")},indent=2))
 
 
 def plot(output,groups,curves,tolerances,summary):

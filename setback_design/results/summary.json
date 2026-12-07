@@ -4,6 +4,14 @@
     "d0_mm": 0.162,
     "source": "existing stylized repository geometry"
   },
+  "zero_setback_tips": {
+    "D_mm": 0.0,
+    "T_tip_um": 1.5073260380400444,
+    "M_tip_um": 0.7590553377279943,
+    "splitter_um": 50.0,
+    "meaning": "mean-curvature free arcs at the splitter station with the outlet at the fork",
+    "T_minus_M_um": 0.7482707003120501
+  },
   "groups": {
     "T": {
       "width_um": 25,
@@ -211,6 +219,58 @@
       "joint_lower_bound": 0.8999999999999999
     }
   ],
+  "pose_tolerance_limits": [
+    {
+      "free_axis": "offset",
+      "limit": 5.31882733210746,
+      "limit_unit": "um",
+      "fixed_offset_bound_um": null,
+      "fixed_yaw_bound_deg": 0.0,
+      "fixed_roll_bound_deg": 0.0,
+      "collapse_D_mm": 0.9326570313183405,
+      "wall_certified_at_limit": true
+    },
+    {
+      "free_axis": "yaw",
+      "limit": 0.27723790678746546,
+      "limit_unit": "deg",
+      "fixed_offset_bound_um": 0.0,
+      "fixed_yaw_bound_deg": null,
+      "fixed_roll_bound_deg": 0.0,
+      "collapse_D_mm": 0.9326892687572825,
+      "wall_certified_at_limit": true
+    },
+    {
+      "free_axis": "roll",
+      "limit": 36.05828319578963,
+      "limit_unit": "deg",
+      "fixed_offset_bound_um": 0.0,
+      "fixed_yaw_bound_deg": 0.0,
+      "fixed_roll_bound_deg": null,
+      "collapse_D_mm": 0.9958644531173126,
+      "wall_certified_at_limit": true
+    },
+    {
+      "free_axis": "offset",
+      "limit": 3.0118522223270725,
+      "limit_unit": "um",
+      "fixed_offset_bound_um": null,
+      "fixed_yaw_bound_deg": 0.1,
+      "fixed_roll_bound_deg": 10.0,
+      "collapse_D_mm": 0.937314244407424,
+      "wall_certified_at_limit": true
+    },
+    {
+      "free_axis": "yaw",
+      "limit": 0.15252061488339483,
+      "limit_unit": "deg",
+      "fixed_offset_bound_um": 2.0,
+      "fixed_yaw_bound_deg": null,
+      "fixed_roll_bound_deg": 10.0,
+      "collapse_D_mm": 0.937319965214995,
+      "wall_certified_at_limit": true
+    }
+  ],
   "curvature_only_standardized_optimum": {
     "setback_mm": 0.928967765457838,
     "minimum_margin_over_curvature_sd": 2.2865985556398445,
@@ -271,8 +331,8 @@
     "near_splitter_sign_agreements": 16,
     "max_near_splitter_difference_um": 4.3655714189461126e-05,
     "max_near_splitter_24_to_48_change_um": 3.2745100971176555e-05,
-    "max_24_to_48_change_um": 3.0389179972649174,
-    "max_stress_48_to_64_change_um": 0.00031203651190025994
+    "max_24_to_48_change_um": 3.0389179972649742,
+    "max_stress_48_to_64_change_um": 0.0003120365120139468
   },
   "scope": "Exact projected planar free arcs, deterministic specimen bounds, and conditional linear Gaussian tolerances; no empirical success rate, anatomical fit or Fig.2E validation."
 }

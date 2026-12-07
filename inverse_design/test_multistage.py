@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from inverse_design.multistage import (cell_averages,corners,exact_free_shape,free_at_station,
-                                      local_contact,material_grid,moment_matrix,noise_diagnostic,
-                                      optimize,route,signed_margins,sign_changes)
+from inverse_design.multistage import (GUARD_MM,cell_averages,corners,curvature_limit,exact_free_shape,
+                                      free_at_station,guard_noise_scale,local_contact,material_grid,
+                                      moment_matrix,noise_diagnostic,optimize,route,signed_margins,sign_changes)
 
 
 class MultistageTests(unittest.TestCase):
@@ -20,6 +20,18 @@ class MultistageTests(unittest.TestCase):
         self.assertAlmostEqual(result["margin"],.018,places=12)
         np.testing.assert_allclose(result["profile"],[.096,-.2],atol=1e-12)
         self.assertEqual(result["interior_count"],1)  # Not all curvature cells saturate.
+
+    def test_guard_noise_scale_brackets_the_guard(self):
+        edges=material_grid();bound=curvature_limit();r=route([1.2,1.8,2.5],[1,-1,1])
+        found=guard_noise_scale(r,edges,bound)
+        s=found["scale"]
+        def margin(value):
+            return optimize(r,edges,bound,corners(.1*value,.005*value,.5*value))["margin"]
+        self.assertAlmostEqual(margin(s),GUARD_MM,places=9)
+        self.assertGreater(margin(.99*s),GUARD_MM)
+        self.assertLess(margin(1.01*s),GUARD_MM)
+        self.assertAlmostEqual(found["offset_halfwidth_um"],5*s,places=9)
+        self.assertAlmostEqual(found["yaw_halfwidth_deg"],.5*s,places=12)
 
     def test_weights_match_independent_piecewise_quadrature(self):
         edges=np.array([0.,.3,.8,1.4]);profile=np.array([.12,-.07,.03]);length=1.1

@@ -181,6 +181,46 @@ def specimen_interval(groups, *, offset_bound_mm=0., yaw_bound_deg=0., roll_boun
     return result
 
 
+def pose_tolerance_limit(groups, axis, *, offset_bound_mm=0., yaw_bound_deg=0., roll_bound_deg=0.,
+                         a_mm=CARINA_Y_MM, d0_mm=CARINA_X_MM, iterations=60):
+    """Largest bound on one pose axis that still leaves a common all-specimen interval.
+
+    The other two bounds stay fixed. Each bound only enlarges the pose box, so
+    the interval shrinks monotonically and bisection on `nonempty` is valid.
+    At the returned limit the interval has collapsed to a point; the result
+    reports where. This inverts the pass/fail boxes; it is still a deterministic
+    worst case over the 40 S6 profiles, not a probability.
+    """
+    brackets = dict(offset=a_mm, yaw=5., roll=85.)
+    if axis not in brackets:
+        raise ValueError("Axis must be offset, yaw or roll.")
+    fixed = dict(offset_bound_mm=offset_bound_mm, yaw_bound_deg=yaw_bound_deg,
+                 roll_bound_deg=roll_bound_deg)
+    key = dict(offset="offset_bound_mm", yaw="yaw_bound_deg", roll="roll_bound_deg")[axis]
+
+    def interval(value):
+        try:
+            return specimen_interval(groups, **{**fixed, key: value}, a_mm=a_mm, d0_mm=d0_mm)
+        except ValueError:  # The pose box leaves the first-forward domain: no guarantee.
+            return dict(nonempty=False)
+
+    if not interval(fixed[key])["nonempty"]:
+        fixed[key] = None
+        return dict(axis=axis, limit=None, **fixed, collapse_D_mm=None,
+                    wall_certified_at_limit=None)
+    low, high = fixed[key], brackets[axis]
+    if interval(high)["nonempty"]:
+        raise RuntimeError("Bracket too small for the tolerance search.")
+    for _ in range(iterations):
+        middle = (low+high)/2
+        low, high = (middle, high) if interval(middle)["nonempty"] else (low, middle)
+    last = interval(low)
+    fixed[key] = None
+    return dict(axis=axis, limit=low, **fixed,
+                collapse_D_mm=(last["lower_D_mm"]+last["upper_D_mm"])/2,
+                wall_certified_at_limit=last["wall_certified_for_entire_interval"])
+
+
 def certify_interval_walls(interval, groups, *, offset_bound_mm=0., yaw_bound_deg=0.,
                            roll_bound_deg=0., a_mm=CARINA_Y_MM, d0_mm=CARINA_X_MM):
     """Sufficient continuous-wall check, independent of the splitter inequalities.
