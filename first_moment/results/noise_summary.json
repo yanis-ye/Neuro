@@ -1,0 +1,27 @@
+{
+  "source": "figureS6/fits.csv; include=1; sample SD of inverse radii (ddof=1)",
+  "groups": [
+    {
+      "width_um": 25,
+      "n": 20,
+      "mean_curvature_per_mm": 0.11486020080982406,
+      "sd_curvature_per_mm": 0.01348792121614799,
+      "curvature_cv": 0.11742902346549232,
+      "min_radius_mm": 7.02497020437721
+    },
+    {
+      "width_um": 75,
+      "n": 20,
+      "mean_curvature_per_mm": 0.05784473964872873,
+      "sd_curvature_per_mm": 0.011446696633788101,
+      "curvature_cv": 0.1978865615663579,
+      "min_radius_mm": 13.431500917926563
+    }
+  ],
+  "monte_carlo_n": 131072,
+  "seed": 120602,
+  "max_relative_sd_difference": 0.0011836144115199287,
+  "scenarios": "Independent untruncated Gaussian offset, yaw, curvature amplitude and roll; not the clipped distributions of inverse_design and not measured pose statistics.",
+  "model": "Small-slope, pre-contact; exact Gaussian roll moments and linearized yaw variance.",
+  "limitations": "No contact, out-of-plane wall check, field error or swelling error in this table. Curve segments share the same manufacturing amplitude; it is not independent segment noise."
+}

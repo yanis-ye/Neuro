@@ -11,6 +11,7 @@
 | 开测前冻结预测，开测后判定 | [导槽出口姿态模型与判据](theory/README.md) |
 | 带到实验室电脑 | [下载实验包 ZIP](十倍静水释放实验包.zip) |
 | 看三项理论仿真 | [结果与复现命令](research_plan/README.md) · [两页英文研究预览](research_plan/Neuro_Research_Preview_2026-12-05.pdf) |
+| 查看下一轮执行结果 | [12 月 6 日执行记录](research_plan/执行记录_2026-12-06.md) · [一阶矩与噪声预算](first_moment/README.md) |
 
 ## 运行合成录像测试
 
