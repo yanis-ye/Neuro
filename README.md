@@ -1,40 +1,57 @@
-# 预弯神经探针的出口姿态与释放轨迹
+# Mechanics of precurved neural probes at vessel bifurcations
 
-预弯探针刚离开导管时，出口偏角有多大，就足以抵消两种自由曲率带来的尖端位置差？本项目重读 Zhang 等人的 40 张探针自由形状图，计算首次触壁前的平面轨迹，并设计了一个十倍尺度的静水释放实验。仓库中的录像是软件验证用的合成数据，实物释放试验待完成。[原始论文](https://doi.org/10.1126/science.adh3916)
+How accurately must a catheter control the exit pose before a probe's precurvature determines which branch it approaches? This repository re-digitizes 40 published free shapes, derives planar design rules, and checks them with nonlinear rod models. It also contains a tenfold release-test workflow with preflight checks and synthetic-video regression. Physical release measurements have not been supplied.
 
-| 想做什么 | 从这里开始 |
+[中文项目说明（原版保留）](README.zh-CN.md) · [Latest execution and critical audit, 7 December 2026](research_plan/批判性复核与执行_2026-12-07.md) · [Source paper](https://doi.org/10.1126/science.adh3916)
+
+## Current results
+
+The main result is a conditional setback rule, `D* = sqrt(a(2R-a)) - d0`, for a centered, forward-going free arc. It requires `0<a<R` and an independent wall-clearance check. The baseline uses a **constructed planar geometry**, with splitter offset `a=50 µm` and reference distance `d0=0.162 mm`; neither number is presented as a verified anatomical measurement.
+
+- Two representative mean radii give a maximum minimum margin of **17.30 µm** at `D=0.92550 mm`. Using mean curvatures instead gives a different optimum, `D=0.91258 mm`.
+- Requiring separation of **all 40 digitized specimens** reduces the best worst-specimen margin to **5.32 µm**. The zero-pose interval is `0.87883<D<0.99586 mm`. Allowing offset ±2 µm, yaw ±0.1° and projected roll ±10° narrows it to `0.92699<D<0.94931 mm`; offset ±5 µm closes that interval.
+- Gaussian pose tolerances are conditional requirements. Two marginal 90% criteria do **not** imply 90% joint reliability; the distribution and correlations have not been calibrated experimentally.
+- Magnetic screening accounts for both passive bias and the specified noise margin. In the previous 3 GPa material scenario, the minimum symmetric command on the scanned grid is **51.59 mT for T** and **26.80 mT for M**. Nonlinear nominal checks and model limits are reported, including one straight-probe command that falls slightly short.
+- Swelling compensation includes coating stiffness. Three- and four-stage designs use explicitly prescribed local guide resets. These are material and geometry scenarios, not validated devices or continuous vascular-navigation solutions.
+
+Published branch-placement counts include retries and do not supply paired first-attempt exit poses. They are not used to identify a setback or validate a predicted success rate.
+
+## Read the work
+
+| Purpose | Entry point |
 |---|---|
-| 看研究问题与数值结果 | [两页英文研究笔记](Preliminary_note_2026-12-03.pdf) · [中文预研计划](一周预研计划_出口姿态与预曲率_2026-12-03.md) |
-| 检查 40 件样品的半径 | [逐件拟合方法和叠加图](figureS6/README.md) · [各样品数据](figureS6/fits.csv) |
-| 搭建十倍释放台架 | [台架操作手册](release_10x/台架操作手册.md) · [可按原大打印的标定靶](release_10x/标定靶_原大打印.pdf) |
-| 从录像检验轨迹反转 | [软件使用说明](release_10x/软件使用.md) · [四段合成录像及分析结果](release_10x/demo_synthetic/) |
-| 开测前冻结预测，开测后判定 | [导槽出口姿态模型与判据](theory/README.md) |
-| 带到实验室电脑 | [下载实验包 ZIP](十倍静水释放实验包.zip) |
-| 看三项理论仿真 | [结果与复现命令](research_plan/README.md) · [两页英文研究预览](research_plan/Neuro_Research_Preview_2026-12-05.pdf) |
-| 查看下一轮执行结果 | [12 月 6 日执行记录](research_plan/执行记录_2026-12-06.md) · [一阶矩与噪声预算](first_moment/README.md) |
+| Two-page English research preview | [Updated preview](research_plan/Neuro_Research_Preview_v2_2026-12-07.pdf) |
+| One-page equations and applicability limits | [Design rules](research_plan/Neuro_Design_Rules_2026-12-07.pdf) |
+| Setback, all-specimen bounds and pose tolerances | [setback_design](setback_design/README.md) |
+| Delivery-loss sensitivity and mechanism screening | [design_screening](design_screening/README.md) |
+| Published magnetic, bilayer and swelling theory benchmarks | [mechanics_benchmarks](mechanics_benchmarks/README.md) |
+| Two-, three- and four-stage inverse design | [inverse_design](inverse_design/README.md) |
+| First-moment derivation and contact limitations | [first_moment](first_moment/README.md) |
+| Digitized source data | [S6 methods](figureS6/README.md) · [40 fits](figureS6/fits.csv) |
+| Existing ±2.5° guide-slot workflow and local preflight | [Software guide](release_10x/软件使用.md) · [Bench manual](release_10x/台架操作手册.md) · [Guide-exit theory](theory/README.md) |
 
-## 运行合成录像测试
+The original plans and older reports are retained for provenance. Use the dated critical audit for corrected claims and the current scope.
 
-在仓库根目录、已激活的 Python 3.11–3.13 虚拟环境中运行：
+## Reproduce the current theory stage
+
+From the repository root, in a Python 3.11–3.13 virtual environment:
+
+```sh
+python -m pip install -r research_plan/requirements.txt
+python -B research_plan/run_theory_stage.py --test --with-pdf
+```
+
+This runs theory regressions and regenerates the four new studies, their CSV/JSON data, figures and the two PDFs. It reads the committed S6 fit table; it does not require unpublished measurements. Optional synthetic-video and preflight regression:
 
 ```sh
 python -m pip install -r release_10x/requirements.txt
-python -m unittest discover -s release_10x -p "test_*.py" -v
-python release_10x/test_pipeline.py --demo demo_replay
+python -B research_plan/run_theory_stage.py --test --test-video --with-pdf
 ```
 
-最后一条命令向新的空目录写入四段压缩录像，并用实际追踪程序检验对齐和反向偏角两种工况。
+`--output-root PATH` regenerates the four studies separately for comparison, without modifying the committed results (do not combine it with `--with-pdf`). PDF rendering uses ReportLab and Windows Arial/Georgia when available, with standard-font fallbacks. Original-image downloads and earlier studies retain their individual commands in [the Chinese README](README.zh-CN.md) and [research index](research_plan/README.md).
 
-## 重算论文图像与力学预测
+## What the checks establish
 
-先从公开存档取得论文 Fig. 2、补充 PDF 和视频 S2。下载脚本会核对每个文件的大小和 SHA-256。离线时仍可查看仓库内的 CSV、叠加图和研究笔记。[补充材料存档](https://www.ebi.ac.uk/biostudies/studies/S-EPMC11412271)
+Tests include exact-circle boundaries, the first-forward domain, separate wall certification, covariance-aware tolerance accounting, adverse contact cases, two-direction magnetic commands, coating stiffness and transient-versus-equilibrium compensation. Published theory checks compare magnetic BVPs against independent quadrature and mesh refinement, laminate balance against Timoshenko, and a free-swelling equilibrium against Hong et al.
 
-```sh
-python -m pip install -r release_10x/requirements.txt Pillow pypdf matplotlib
-python fetch_sources.py
-python figure2c/digitize.py
-python figureS6/digitize.py
-python -m unittest -v test_exit_geometry
-python exit_geometry.py
-python specimen_pairs.py
-```
+These checks establish numerical and conditional-model consistency. They do not validate salt-response kinetics, manufacturing feasibility, anatomical geometry, flow loading, dwell-time limits, three-dimensional roll response or experimental steering reliability. Missing relaxation/flow/gravity inputs remain explicit gaps; no absent contribution is assigned zero.

@@ -1,0 +1,7 @@
+offset_bound_um,yaw_bound_deg,roll_bound_deg,lower_D_mm,upper_D_mm,width_mm,nonempty,endpoints,forward_limit_D_mm,interval_kind,wall_certified_for_entire_interval,wall_certificate_margin_mm,wall_certificate_method
+0.0,0.0,0.0,0.8788302448892383,0.9958644531173187,0.11703420822808042,True,open; D=0 may be included if already strictly upper,6.86297020437721,splitter_sign_and_forward_arc_only,True,0.10392265672223927,continuous_common_corridor_rectangle_sufficient_bound
+2.0,0.1,10.0,0.9269846725534451,0.9493120737914565,0.02232740123801147,True,open; D=0 may be included if already strictly upper,6.8507093246099195,splitter_sign_and_forward_arc_only,True,0.10757654249780539,continuous_common_corridor_rectangle_sufficient_bound
+5.0,0.1,10.0,0.9573252135992264,0.9133559580054657,0.0,False,open; D=0 may be included if already strictly upper,6.8507093246099195,splitter_sign_and_forward_arc_only,False,,not_certified
+0.0,0.2,0.0,0.9174194172463169,0.9499250822064694,0.0325056649601525,True,open; D=0 may be included if already strictly upper,6.838448482191396,splitter_sign_and_forward_arc_only,True,0.10751047941870309,continuous_common_corridor_rectangle_sufficient_bound
+5.0,0.2,20.0,1.005126467138119,0.8906610784884538,0.0,False,open; D=0 may be included if already strictly upper,6.838448482191396,splitter_sign_and_forward_arc_only,False,,not_certified
+0.0,0.5,0.0,0.9778698558969364,0.8845494897675753,0.0,False,open; D=0 may be included if already strictly upper,6.801666552513693,splitter_sign_and_forward_arc_only,False,,not_certified

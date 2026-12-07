@@ -1,5 +1,14 @@
 # 柔性神经接口的三项理论预研
 
+**最新状态（2026-12-07）**：[纯理论原始计划](纯理论与仿真计划_2026-12-07.md) 已逐项批判性复核；当前数值、修正及未解决输入见 [执行记录](批判性复核与执行_2026-12-07.md)。新版 [两页英文预览](Neuro_Research_Preview_v2_2026-12-07.pdf)、[一页推导](Neuro_Design_Rules_2026-12-07.pdf) 和 [一键重算入口](run_theory_stage.py) 已另存，原报告保留。
+
+```sh
+python -m pip install -r research_plan/requirements.txt
+python -B research_plan/run_theory_stage.py --test --with-pdf
+```
+
+新增模块：[Q1/Q2 退距与姿态容差](../setback_design/README.md)、[Q3/Q4 损失与机制筛选](../design_screening/README.md)、[公开力学理论基准](../mechanics_benchmarks/README.md)、[Q5 三至四级局部导引](../inverse_design/README.md)。下文为此前三项研究的原有记录；新报告不沿用原计划中未经证实的 230/230、流动可忽略或 Fig. 2E 验证退距的说法。
+
 计算考察预曲率、外加磁力矩和出口后溶胀如何改变分叉前的探针形状。比较对象是同一个明确给出尺寸的平面分岔算例。涉及两级分叉、事先指定路径或链式接触时，各模块给出了额外的几何假设。
 
 - [两页英文研究预览](Neuro_Research_Preview_2026-12-05.pdf)

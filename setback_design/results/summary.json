@@ -1,0 +1,278 @@
+{
+  "baseline_geometry": {
+    "a_mm": 0.05,
+    "d0_mm": 0.162,
+    "source": "existing stylized repository geometry"
+  },
+  "groups": {
+    "T": {
+      "width_um": 25,
+      "n": 20,
+      "sample_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "radii_mm": [
+        9.110827469819721,
+        10.858275986761772,
+        10.134602418809902,
+        7.584765762833906,
+        8.612170235725495,
+        8.51816093956862,
+        8.939823995622946,
+        8.262327627432022,
+        9.149208094218109,
+        10.196720090736092,
+        8.448304442038772,
+        7.02497020437721,
+        7.378736924743134,
+        9.275381764148095,
+        9.36045950552682,
+        9.620016381605042,
+        8.262112859975245,
+        9.961090944667022,
+        7.934665363000064,
+        7.7656054128860275
+      ],
+      "mean_radius_mm": 8.8199113212248,
+      "radius_cv": 0.11644860460281199,
+      "mean_curvature_per_mm": 0.11486020080982406,
+      "curvature_sd_per_mm": 0.01348792121614799,
+      "curvature_cv": 0.11742902346549232,
+      "radius_of_mean_curvature_mm": 8.706235867162697
+    },
+    "M": {
+      "width_um": 75,
+      "n": 20,
+      "sample_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "radii_mm": [
+        30.450825960923158,
+        27.51391183407614,
+        14.442576613677785,
+        15.953212826819653,
+        16.986275666028977,
+        15.64845807916615,
+        13.431500917926563,
+        18.322683612141397,
+        15.475896137785833,
+        16.760607285246277,
+        21.010123343508717,
+        21.025264024238282,
+        20.10276244250496,
+        13.619727142598254,
+        14.248695177654918,
+        21.419781139444346,
+        17.748903076368947,
+        15.47026733266749,
+        16.07123651278184,
+        16.31195817444074
+      ],
+      "mean_radius_mm": 18.100733365000025,
+      "radius_cv": 0.24649649825817257,
+      "mean_curvature_per_mm": 0.05784473964872873,
+      "curvature_sd_per_mm": 0.011446696633788101,
+      "curvature_cv": 0.1978865615663579,
+      "radius_of_mean_curvature_mm": 17.28765668360956
+    }
+  },
+  "conventions": {
+    "mean_radius_mm_a0.05": {
+      "exact": {
+        "setback_mm": 0.9255014751345433,
+        "axial_L_mm": 1.0875014751345433,
+        "minimum_margin_um": 17.301638630151718
+      },
+      "linear": {
+        "setback_mm": 0.9270616486675242,
+        "axial_L_mm": 1.0890616486675242,
+        "minimum_margin_um": 17.237369594874846
+      }
+    },
+    "mean_radius_mm_a0.0503": {
+      "exact": {
+        "setback_mm": 0.9287496921679738,
+        "axial_L_mm": 1.0907496921679738,
+        "minimum_margin_um": 17.405837844918352
+      },
+      "linear": {
+        "setback_mm": 0.9303239474835369,
+        "axial_L_mm": 1.092323947483537,
+        "minimum_margin_um": 17.34079381244412
+      }
+    },
+    "radius_of_mean_curvature_mm_a0.05": {
+      "exact": {
+        "setback_mm": 0.912580311221283,
+        "axial_L_mm": 1.074580311221283,
+        "minimum_margin_um": 16.57035688941044
+      },
+      "linear": {
+        "setback_mm": 0.914124743151009,
+        "axial_L_mm": 1.076124743151009,
+        "minimum_margin_um": 16.506609773209835
+      }
+    },
+    "radius_of_mean_curvature_mm_a0.0503": {
+      "exact": {
+        "setback_mm": 0.9157899180014272,
+        "axial_L_mm": 1.0777899180014272,
+        "minimum_margin_um": 16.67016530326898
+      },
+      "linear": {
+        "setback_mm": 0.9173482892925507,
+        "axial_L_mm": 1.0793482892925508,
+        "minimum_margin_um": 16.605649431849084
+      }
+    }
+  },
+  "all_40_nominal_open_interval": {
+    "lower_D_mm": 0.8788302448892383,
+    "upper_D_mm": 0.9958644531173187,
+    "width_mm": 0.11703420822808042,
+    "nonempty": true,
+    "endpoints": "open; D=0 may be included if already strictly upper",
+    "forward_limit_D_mm": 6.86297020437721,
+    "interval_kind": "splitter_sign_and_forward_arc_only",
+    "wall_certified_for_entire_interval": true,
+    "wall_certificate_margin_mm": 0.10392265672223927,
+    "wall_certificate_method": "continuous_common_corridor_rectangle_sufficient_bound"
+  },
+  "all_40_maximin": {
+    "setback_mm": 0.9326570313183417,
+    "axial_L_mm": 1.0946570313183417,
+    "minimum_margin_um": 5.318827332107368
+  },
+  "gaussian_tolerance_optima": [
+    {
+      "marginal_level": 0.9,
+      "offset_sd_um": 0.0,
+      "best_D_mm": 0.9187217632206088,
+      "max_yaw_sd_deg": 0.5697709482715868,
+      "joint_lower_bound": 0.8
+    },
+    {
+      "marginal_level": 0.9,
+      "offset_sd_um": 5.0,
+      "best_D_mm": 0.918721762526036,
+      "max_yaw_sd_deg": 0.5043520076410538,
+      "joint_lower_bound": 0.8
+    },
+    {
+      "marginal_level": 0.95,
+      "offset_sd_um": 0.0,
+      "best_D_mm": 0.9217291872249598,
+      "max_yaw_sd_deg": 0.3731317784696277,
+      "joint_lower_bound": 0.8999999999999999
+    },
+    {
+      "marginal_level": 0.95,
+      "offset_sd_um": 5.0,
+      "best_D_mm": 0.9217291956590197,
+      "max_yaw_sd_deg": 0.26334162315778353,
+      "joint_lower_bound": 0.8999999999999999
+    }
+  ],
+  "curvature_only_standardized_optimum": {
+    "setback_mm": 0.928967765457838,
+    "minimum_margin_over_curvature_sd": 2.2865985556398445,
+    "model": "linear moments; no pose scatter; S6 curvature SD; not a calibrated distribution"
+  },
+  "T_roll_at_D1_examples": [
+    {
+      "convention": "mean_radius_mm",
+      "a_mm": 0.05,
+      "min_abs_roll_deg": 0.0,
+      "max_abs_roll_deg": 49.30732223768682,
+      "min_included": true,
+      "max_included": false
+    },
+    {
+      "convention": "mean_radius_mm",
+      "a_mm": 0.0503,
+      "min_abs_roll_deg": 0.0,
+      "max_abs_roll_deg": 49.01215317691551,
+      "min_included": true,
+      "max_included": false
+    },
+    {
+      "convention": "radius_of_mean_curvature_mm",
+      "a_mm": 0.05,
+      "min_abs_roll_deg": 0.0,
+      "max_abs_roll_deg": 49.939346418007545,
+      "min_included": true,
+      "max_included": false
+    },
+    {
+      "convention": "radius_of_mean_curvature_mm",
+      "a_mm": 0.0503,
+      "min_abs_roll_deg": 0.0,
+      "max_abs_roll_deg": 49.65073012752554,
+      "min_included": true,
+      "max_included": false
+    }
+  ],
+  "inverse_radius_examples": [
+    {
+      "D_mm": 0.0,
+      "Rmax_mm": 0.28744
+    },
+    {
+      "D_mm": 0.5,
+      "Rmax_mm": 4.40744
+    },
+    {
+      "D_mm": 1.0,
+      "Rmax_mm": 13.527439999999997
+    }
+  ],
+  "nonlinear": {
+    "total": 22,
+    "converged": 22,
+    "near_splitter_cases": 16,
+    "near_splitter_sign_agreements": 16,
+    "max_near_splitter_difference_um": 4.3655714189461126e-05,
+    "max_near_splitter_24_to_48_change_um": 3.2745100971176555e-05,
+    "max_24_to_48_change_um": 3.0389179972649174,
+    "max_stress_48_to_64_change_um": 0.00031203651190025994
+  },
+  "scope": "Exact projected planar free arcs, deterministic specimen bounds, and conditional linear Gaussian tolerances; no empirical success rate, anatomical fit or Fig.2E validation."
+}

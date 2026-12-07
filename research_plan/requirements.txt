@@ -1,0 +1,6 @@
+# Theory-stage reproduction; video regression additionally uses release_10x/requirements.txt.
+numpy>=2,<3
+scipy>=1.13,<2
+matplotlib>=3.9,<4
+reportlab>=4.2,<5
+pypdf>=5,<7
