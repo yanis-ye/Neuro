@@ -1,0 +1,19 @@
+quantity,value,low,high
+"observed kappa25/kappa75, refit means (95% bootstrap)",1.9856637182106909,1.804963341270503,2.20506179518168
+kappa25/kappa75 from paper mean radii,2.176470588235294,,
+thickness ratio t75/t25 needed if kappa ~ 1/t,1.9856637182106909,1.804963341270503,2.20506179518168
+thickness ratio t75/t25 needed if kappa ~ 1/t^2,1.4091358054533605,1.343489241218739,1.484945047865974
+"width-independent part a (1/mm), refit; R = 1/a",0.02933700906818106,0.021271473271418,0.03712555629435695
+"1/w part c (um/mm), refit",2.1380797935410754,1.8594414569963855,2.4208761213714936
+"share of kappa from the 1/w part, 25 um",0.7445850794153248,,
+"share of kappa from the 1/w part, 75 um",0.4928318591053455,,
+"R (mm) predicted for a 50-um guidewire, refit",13.869893888321805,,
+"R (mm) predicted for a 50-um guidewire, paper means",14.295454545454543,,
+layer force F = c E t^2 / 6 (uN) behind the 1/w part,71.26932645136918,,
+"stress (MPa) if F sits in 100-nm Au, 20 um total width",35.63466322568459,,
+"stress (MPa) if F sits in the 0.8-um ribbon, 25 um wide",3.563466322568459,,
+"gravity number qL^3/EI, SU-8 only, 25 um",0.6625140336000006,0.2676824378181821,
+"gravity number with 500 um2 extra load, 25 um",1.9875421008000016,,
+"gravity number qL^3/EI, SU-8 only, 75 um",0.6625140336000006,0.267682437818182,
+"gravity number with 500 um2 extra load, 75 um",1.1041900560000009,,
+"factor on kappa25/kappa75 from gravity, same orientation for both",,0.9126647729048964,1.1021535130717206
