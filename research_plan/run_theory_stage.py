@@ -70,7 +70,6 @@ def main():
         call(command)
     if args.compare:
         # Derive the comparison scope from the same registry as regeneration.
-        # compare_outputs.py's standalone CLI still has its original four folders.
         from compare_outputs import compare
         folders = tuple(f"{folder}/results" for _, folder in MODULES)
         for folder in folders:

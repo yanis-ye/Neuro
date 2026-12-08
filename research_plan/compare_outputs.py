@@ -27,7 +27,7 @@ import struct
 import sys
 
 FOLDERS = ("setback_design/results", "design_screening/results",
-           "mechanics_benchmarks/results", "inverse_design/results")
+           "mechanics_benchmarks/results", "inverse_design/results", "dimensionless_window/results")
 
 
 def number(text):

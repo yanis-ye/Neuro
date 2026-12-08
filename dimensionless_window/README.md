@@ -4,7 +4,17 @@
 
 > **假设与范围**：平面、无载荷、未触壁；名义出口居中且对齐；两条正曲率圆弧满足 $R_T<R_M$。偏距和偏角分别施加对称确定性界限，另一项为零；它们是单轴容差上限，不是高斯标准差、联合容差或成功概率。须另满足首次前进域、非负退距与实际外壁净空。本模块仅调用既有基线壁检查，不增加接触、三维或磁作用。
 
-## 两个比值与闭式
+## 精确等裕度与小斜率闭式
+
+在可行的精确等裕度内点，最优最坏侧裕度为
+
+$$
+m^*=\frac{a(R_M-R_T)}{R_M+R_T-2a},\qquad
+\frac{m^*}{a}=\frac{1-c}{1+c-2c\varepsilon}.
+$$
+
+两侧高度为 $a\pm m^*$，同一截面的轴向距离满足 $L^2=2R_T(a+m^*)-(a+m^*)^2=2R_M(a-m^*)-(a-m^*)^2$。
+消去 $L^2$ 得到 $m^*(R_T+R_M-2a)=a(R_M-R_T)$。数值精确参考调用 `equal_margin_optimum`。
 
 定义 $c=R_T/R_M=\kappa_M/\kappa_T\in(0,1)$、$\varepsilon=a/R_T$、$L=D+d_0$。
 推导：用紧弯半径 $R_T$ 作长度尺度，松弯曲率和嵴偏置分别由 $c$、$\varepsilon$ 表示。
@@ -46,14 +56,6 @@ $$
 $$
 
 推导：把精确窗口两端除以 $R_T$，并代入 $R_M=R_T/c$；额外的 $\delta$ 只描述非负退距裁剪。`dimensionless_curves.csv` 同时记录未裁剪上限、首次前进上限和无量纲窗口宽度。
-
-在精确等裕度内点，设 T/M 高度为 $a\pm m$，可得
-
-$$
-\frac{m^*_{\rm exact}}a=\frac{1-c}{1+c-2c\varepsilon}.
-$$
-
-推导：对两圆分别写 $L^2=2R_T(a+m)-(a+m)^2=2R_M(a-m)-(a-m)^2$，相减并解出 $m$。该恒等式用于解释误差；数值精确参考仍调用 `equal_margin_optimum`。
 
 $$
 E_m=\frac{m^*_{\rm exact}-m^*_{\rm lin}}{m^*_{\rm exact}}
@@ -119,4 +121,4 @@ python -B research_plan/run_theory_stage.py --test --compare
 
 本轮验收：新增7项测试通过，指定命令的183项测试全部通过；8,019个网格点满足误差界。临时重算的43个输出均通过现有比较器：CSV/JSON按数值容差比较（共103,448个数值），PNG只比较尺寸；新图另经目视检查。比较覆盖新模块，且临时CSV改值的负测能检出差异。未改动任何既有结果文件。
 
-输出限于 `dimensionless_curves.csv`、`s6_points.csv`、`summary.json` 和双面板 `dimensionless_window.png`。面板$a$画精确S6裕度点；面板(b)画小斜率偏角等值线，点的位置仅表示各半径对的 $c,\varepsilon$，不是概率。
+输出包含 `dimensionless_curves.csv`、`s6_points.csv`、`summary.json` 和双面板 `dimensionless_window.png`。面板(a)展示小斜率曲线、上沿为 $\varepsilon=0.1$ 精确曲线的色带和三个精确 S6 裕度点。面板(b)画小斜率偏角等值线，点的位置对应各半径对的 $c,\varepsilon$。

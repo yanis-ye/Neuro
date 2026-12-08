@@ -6,12 +6,11 @@ How accurately must a catheter control the exit pose before a probe's precurvatu
 
 ## Current results
 
-The [dimensionless setback window and pose tolerances](dimensionless_window/README.md) express the unloaded planar results through the radius ratio `c = R_T/R_M` and splitter offset `eps = a/R_T`, with exact-arc checks and explicit limits on physical setback and wall clearance.
-
 The main result is a conditional setback rule, `D* = sqrt(a(2R-a)) - d0`, for a centered, forward-going free arc. It requires `0<a<R` and an independent wall-clearance check. The baseline uses a **constructed planar geometry**, with splitter offset `a=50 µm` and reference distance `d0=0.162 mm`; neither number is presented as a verified anatomical measurement.
 
 - Two representative mean radii give a maximum minimum margin of **17.3 µm** at `D=0.926 mm`. Using mean curvatures instead gives a different optimum, `D=0.913 mm`.
 - Requiring separation of **all 40 digitized specimens** leaves a window `0.879<D<0.996 mm` whose best worst-specimen margin is **5.32 µm**. Inverted into pose limits, the window survives an outlet offset of up to **±5.3 µm** alone, an exit yaw of up to **±0.28°** alone, or, with yaw ±0.1° and projected roll ±10°, an offset of up to **±3.0 µm**.
+- At a feasible equal-margin point, the best worst-case margin is exactly `m* = a(R_M - R_T)/(R_M + R_T - 2a)`, or `m*/a = (1-c)/(1+c-2c*eps)`. The small-slope yaw-alone tolerance `((1-c)/2)*sqrt(eps/(1+c))` agrees with the exact S6 values to about 0.1%. Both limits are independent of `d0` before clipping, and `d0` translates the setback window. [Dimensionless window and derivation](dimensionless_window/README.md)
 - Gaussian pose tolerances are conditional requirements: each design keeps a 90% margin while the exit-yaw SD stays below **0.57°**. Two marginal 90% criteria do **not** imply 90% joint reliability; the distribution and correlations have not been calibrated experimentally.
 - A two-way magnetic command must cancel the passive bias and beat scatter. Precurving to `R = Rmax(D) = ((D+d0)^2+a^2)/(2a)` removes the bias, and such a matched probe needs the least field at every setback. At `D=0.93 mm` and the passive yaw limit there (0.51°), it needs **11 mT** against 24–48 mT for M, T or a straight probe (E = 2 GPa, 1 mm magnetic tip layer).
 - With its stiffening counted, a salt-swelling layer undoes a 7–19% curvature loss only in a narrow band (about 1–6 µm of a 1 MPa gel). Alternating three- and four-stage designs with local clamp resets keep a 5 µm guard up to 0.98 of a ±10% curvature, ±5 µm, ±0.5° error box. These are material and geometry scenarios, not validated devices or continuous vascular-navigation solutions.

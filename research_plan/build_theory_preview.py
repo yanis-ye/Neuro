@@ -277,19 +277,21 @@ def build_rules(destination, fonts, setback, author=""):
                y-44, size=9.2, leading=12.8)
     p.rule(y-9)
     p.section("05", "State the noise model before assigning a probability", y-30)
-    y = p.text("With zero roll and independent, linearized offset/yaw/curvature scatter,<br/>"
+    y = p.text("Exact equal-margin point: m* = a(R<sub>M</sub> - R<sub>T</sub>)/(R<sub>M</sub> + R<sub>T</sub> - 2a); "
+               "it does not depend on d₀.<br/>"
+               "With zero roll and independent, linearized offset/yaw/curvature scatter,<br/>"
                "σy² = σe² + L²σψ² + (Mκ CVκ)², with yaw SD in radians.<br/>"
                "mT = κ̄T L²/2 - a;  mM = a - κ̄M L²/2. Require mi ≥ zp σy,i for each target. "
                "Without cross-design independence, P(T and M) ≥ 2p - 1: each 90% gives only an 80% lower "
                "bound; each 95% gives 90%. Gaussian assumptions and S6 sample SDs do not establish measured rates.",
-               y-44, size=9.2, leading=12.8)
+               y-40, size=9.2, leading=12.8)
     window = setback["all_40_nominal_open_interval"]
     margin = setback["all_40_maximin"]["minimum_margin_um"]
     p.panel("A CHECKABLE RESULT, NOT A UNIVERSAL TOLERANCE",
             f"At a = 50 µm, all 40 included S6 profiles separate at zero pose error for "
             f"{window['lower_D_mm']:.3f} &lt; D &lt; {window['upper_D_mm']:.3f} mm. "
             f"The best worst-specimen margin is {margin:.2f} µm. Geometry, pose distribution, retained curvature "
-            "and contact must be measured before applying this requirement to a device.", y-12,
+            "and contact must be measured before applying this requirement to a device.", y-8,
             size=8.7, leading=11.4)
     p.footer(1)
     p.page.save()

@@ -117,17 +117,17 @@ def draw_figure(curves, points, destination):
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.6), layout="constrained")
     left, right = axes
     cs = np.linspace(.1, .99, 300)
-    left.plot(cs, (1-cs)/(1+cs), color="#222222", ls="--", lw=1.7)
-    palette = ["#75A6B1", "#358092", "#3D559C", "#A05543"]
-    locations = [(.18, .28, .86), (.36, .47, .70), (.55, .65, .52), (.75, .85, .35)]
-    for eps, color, (anchor, tx, ty) in zip((.005,.02,.05,.1), palette, locations):
-        rows = [r for r in curves if r["eps"] == eps]
-        xx = [r["c"] for r in rows]
-        yy = [r["exact_margin_over_a"] for r in rows]
-        left.plot(xx, yy, color=color, lw=1.7)
-        left.annotate(f"Exact, ε = {eps:g}", xy=(anchor, np.interp(anchor,xx,yy)), xytext=(tx,ty),
-                      color=color, fontsize=9, ha="center",
-                      arrowprops=dict(arrowstyle="-",color=color,lw=.8))
+    envelope = [row for row in curves if row["eps"] == .1]
+    xx = [row["c"] for row in envelope]
+    lower = [row["closed_margin_over_a"] for row in envelope]
+    upper = [row["exact_margin_over_a"] for row in envelope]
+    left.fill_between(xx, lower, upper, color="#AACCD3", alpha=.7, linewidth=0)
+    left.plot(xx, lower, color="#222222", ls="--", lw=1.7)
+    anchor = .38
+    mid_band = (np.interp(anchor, xx, lower)+np.interp(anchor, xx, upper))/2
+    left.annotate("Exact, ε ≤ 0.1\nSmall-slope deficit <10% of exact", xy=(anchor,mid_band),
+                  xytext=(.51,.70), fontsize=9, color="#286472",
+                  arrowprops=dict(arrowstyle="-",color="#286472",lw=.8))
     left.annotate("Small-slope", xy=(.27,(1-.27)/(1+.27)), xytext=(.12,.42),
                   fontsize=9, color="#222222", arrowprops=dict(arrowstyle="-",color="#222222",lw=.8))
     left.set(xlim=(.08,1.01), ylim=(0,.92), xlabel="Radius ratio c = R$_T$/R$_M$",
@@ -155,7 +155,7 @@ def draw_figure(curves, points, destination):
                "mean_curvature":("s","#B46E20")}
     # Separate the two representative pairs, whose c and eps nearly coincide.
     text_a = {"limiting":(.68,.05),"mean_radius":(.22,.27),"mean_curvature":(.50,.17)}
-    text_b = {"limiting":(.77,.0031),"mean_radius":(.28,.0035),"mean_curvature":(.53,.011)}
+    text_b = {"limiting":(.657,.0025),"mean_radius":(.28,.0035),"mean_curvature":(.53,.011)}
     for p in points:
         name = p["pair"]
         marker, color = symbols[name]
