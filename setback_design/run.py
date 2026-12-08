@@ -234,7 +234,7 @@ def plot(output,groups,curves,tolerances,summary):
     for name,mean_key,worst_key in (("T","T_exact_margin_um","T_all_specimen_worst_margin_um"),
                                      ("M","M_exact_target_margin_um","M_all_specimen_worst_margin_um")):
         axes[0].plot(D,[r[mean_key] for r in curves],color=colors[name],label=f"{name}: mean curvature")
-        axes[0].plot(D,[r[worst_key] for r in curves],color=colors[name],ls="--",label=f"{name}: worst included specimen")
+        axes[0].plot(D,[r[worst_key] for r in curves],color=colors[name],ls="--",label=f"{name}: limiting specimen")
     axes[0].axhline(0,color=".4",lw=.8)
     axes[0].axvspan(window["lower_D_mm"],window["upper_D_mm"],color="#d1b775",alpha=.25)
     axes[0].set(xlabel="Setback D (mm)",ylabel="Margin toward assigned branch (µm)",ylim=(-40,65),

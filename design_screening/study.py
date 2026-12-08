@@ -250,10 +250,12 @@ def plot_magnetic_design(output, field_rows, sweep_rows, minima, noise_summary):
         if best:
             ax.plot(best["setback_D_mm"], best["symmetric_command_field_mT"], "o", ms=6.5,
                     color=PALETTE[name], mec="white", mew=1.4, zorder=4)
+            # M's minimum sits almost on the matched curve, so its label goes
+            # into the empty space below with a thin leader line.
             ax.annotate(f"{best['symmetric_command_field_mT']:.2g} mT", (best["setback_D_mm"], best["symmetric_command_field_mT"]),
-                        xytext=dict(T=(-36, -5), M=(5, -12), straight=(5, -12), matched=(2, 7))[name],
-                        textcoords="offset points",
-                        fontsize=8, color=INK)
+                        xytext=dict(T=(-36, -5), M=(18, -40), straight=(4, 5), matched=(2, 7))[name],
+                        textcoords="offset points", fontsize=8, color=INK,
+                        arrowprops=dict(arrowstyle="-", color=INK, lw=.6, shrinkA=1, shrinkB=4) if name=="M" else None)
     ax.axvline(noise_summary["setback_D_mm"], color="#9aa1a9", lw=.9, ls="--")
     ax.text(noise_summary["setback_D_mm"]+.06, 600, "D used in (b)", fontsize=7.8, color=MUTED_INK)
     ax.set(xlabel="Setback D (mm)", ylabel="Two-way command field (mT)", yscale="log",
