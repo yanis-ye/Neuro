@@ -6,6 +6,8 @@ How accurately must a catheter control the exit pose before a probe's precurvatu
 
 ## Current results
 
+The [dimensionless setback window and pose tolerances](dimensionless_window/README.md) express the unloaded planar results through the radius ratio `c = R_T/R_M` and splitter offset `eps = a/R_T`, with exact-arc checks and explicit limits on physical setback and wall clearance.
+
 The main result is a conditional setback rule, `D* = sqrt(a(2R-a)) - d0`, for a centered, forward-going free arc. It requires `0<a<R` and an independent wall-clearance check. The baseline uses a **constructed planar geometry**, with splitter offset `a=50 µm` and reference distance `d0=0.162 mm`; neither number is presented as a verified anatomical measurement.
 
 - Two representative mean radii give a maximum minimum margin of **17.3 µm** at `D=0.926 mm`. Using mean curvatures instead gives a different optimum, `D=0.913 mm`.

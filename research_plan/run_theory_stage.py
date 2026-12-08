@@ -1,6 +1,7 @@
 """Reproduce the 2026-12-07 theory stage and optionally its tests and PDFs."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,6 +14,7 @@ MODULES = (
     ("design_screening.study", "design_screening"),
     ("mechanics_benchmarks.run", "mechanics_benchmarks"),
     ("inverse_design.multistage", "inverse_design"),
+    ("dimensionless_window.run", "dimensionless_window"),
 )
 TEST_MODULES = (
     "test_exit_geometry", "first_moment.test_model", "first_moment.test_validity",
@@ -21,6 +23,7 @@ TEST_MODULES = (
     "inverse_design.test_multistage", "swelling_shape.test_model",
     "setback_design.test_model", "design_screening.test_study",
     "mechanics_benchmarks.test_benchmarks",
+    "dimensionless_window.test_model",
     "theory_roll_width.test_roll_gravity", "theory_roll_width.test_width_curvature",
 )
 # Earlier modules synced from the project folder; their tests import siblings, so run in place.
@@ -66,8 +69,26 @@ def main():
             command.extend(["--output", str(output_root.resolve()/folder/"results")])
         call(command)
     if args.compare:
-        call([sys.executable, "-B", str(ROOT/"research_plan"/"compare_outputs.py"), str(ROOT),
-              str(output_root.resolve()), "--json", str(output_root.resolve()/"comparison.json")])
+        # Derive the comparison scope from the same registry as regeneration.
+        # compare_outputs.py's standalone CLI still has its original four folders.
+        from compare_outputs import compare
+        folders = tuple(f"{folder}/results" for _, folder in MODULES)
+        for folder in folders:
+            if not any(path.is_file() for path in (output_root/folder).glob("*")):
+                raise SystemExit(f"No generated results to compare: {folder}")
+        report = compare(ROOT, output_root.resolve(),
+                         folders=folders)
+        summary = dict(rtol=1e-4, atol=1e-7, artifacts_compared=len(report),
+                       numbers_compared=sum(entry.get("numbers", 0) for entry in report),
+                       all_within_tolerance=all(entry["equal"] for entry in report),
+                       worst_fraction_of_tolerance=max((entry.get("worst_fraction_of_tolerance", 0.)
+                                                        for entry in report), default=0.),
+                       failed=[entry["path"] for entry in report if not entry["equal"]])
+        print(json.dumps(summary, indent=2), flush=True)
+        (output_root/"comparison.json").write_text(
+            json.dumps(dict(summary=summary, artifacts=report), indent=2)+"\n", encoding="utf-8")
+        if not summary["all_within_tolerance"]:
+            raise SystemExit(1)
     if args.with_pdf:
         call([args.pdf_python, "-B", str(ROOT/"research_plan"/"build_theory_preview.py")])
 
