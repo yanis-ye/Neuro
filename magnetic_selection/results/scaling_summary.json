@@ -1,0 +1,82 @@
+{
+  "T": {
+    "width_um": 25,
+    "n": 20,
+    "mean_curvature_per_mm": 0.11486020080982406,
+    "sd_curvature_per_mm": 0.01348792121614799,
+    "curvature_cv": 0.11742902346549232,
+    "mean_radius_mm": 8.8199113212248,
+    "radius_of_mean_curvature_mm": 8.706235867162697,
+    "minimum_L_snr1_20mT_mm": 1.370470111942193,
+    "setback_at_snr1_mm": 1.208470111942193,
+    "clearance_at_snr1_um": 90.45991675996697,
+    "max_angle_at_snr1_deg": 11.049042457554485,
+    "passive_first_wall": {
+      "axial_L_mm": 2.0173960080977533,
+      "setback_D_mm": 1.8553960080977534,
+      "free_arc_length_mm": 2.0359001877605696,
+      "straight_parent_contact_x_mm": 1.8553960080977534,
+      "contact_site": "parent_end"
+    },
+    "nonlinear_at_reported_snr1": {
+      "fields_mT": [
+        -20.0,
+        0.0,
+        20.0
+      ],
+      "meshes": [
+        32,
+        64
+      ],
+      "all_six_converged": true,
+      "all_six_wall_inactive": true,
+      "max_32_to_64_tip_y_change_um": 0.010144467343140007,
+      "max_32_to_64_delta_change_um": 0.010228276274904857,
+      "fine_negative_delta_um": -31.215075417580547,
+      "fine_positive_delta_um": 31.39580614899991,
+      "fine_positive_signal_over_original_sigma": 1.017162372103203,
+      "fine_max_relative_delta_difference": 0.01716237210320304
+    }
+  },
+  "M": {
+    "width_um": 75,
+    "n": 20,
+    "mean_curvature_per_mm": 0.05784473964872873,
+    "sd_curvature_per_mm": 0.011446696633788101,
+    "curvature_cv": 0.1978865615663579,
+    "mean_radius_mm": 18.100733365000025,
+    "radius_of_mean_curvature_mm": 17.28765668360956,
+    "minimum_L_snr1_20mT_mm": 1.347537302256872,
+    "setback_at_snr1_mm": 1.185537302256872,
+    "clearance_at_snr1_um": 135.1385253974152,
+    "max_angle_at_snr1_deg": 6.410368910350924,
+    "passive_first_wall": {
+      "axial_L_mm": 2.7840340717549465,
+      "setback_D_mm": 2.6220340717549466,
+      "free_arc_length_mm": 2.7962104446053524,
+      "straight_parent_contact_x_mm": 2.6220340717549466,
+      "contact_site": "parent_end"
+    },
+    "nonlinear_at_reported_snr1": {
+      "fields_mT": [
+        -20.0,
+        0.0,
+        20.0
+      ],
+      "meshes": [
+        32,
+        64
+      ],
+      "all_six_converged": true,
+      "all_six_wall_inactive": true,
+      "max_32_to_64_tip_y_change_um": 0.009976557486052196,
+      "max_32_to_64_delta_change_um": 0.009966754899714658,
+      "fine_negative_delta_um": -29.681451995331905,
+      "fine_positive_delta_um": 29.76566653034634,
+      "fine_positive_signal_over_original_sigma": 1.004936835868425,
+      "fine_max_relative_delta_difference": 0.004936835868424971
+    }
+  },
+  "thinning_10_to_7um_lambda_ratio": 2.9093372803231015,
+  "scope": "Small-slope pre-contact magnetic increment; S6 mean curvature and sample SD; independent uncalibrated offset SD 0.010 mm and yaw SD 1.1 deg; roll and field/material uncertainty omitted. SNR is not branch success probability. Formal 2sigma fields outside wall/angle limits are not model-valid predictions."
+}

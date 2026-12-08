@@ -1,0 +1,376 @@
+{
+  "curvature_bound_per_mm": 0.1423493582046664,
+  "curvature_bound_source": "maximum included reciprocal S6 fitted radius",
+  "grid_step_mm": 0.2,
+  "guard_mm": 0.005,
+  "robust_scale_halfwidth": 0.1,
+  "robust_offset_halfwidth_mm": 0.005,
+  "robust_yaw_halfwidth_deg": 0.5,
+  "local_tube_halfwidth_mm": 0.2,
+  "designs": {
+    "alternate_3": {
+      "nominal": {
+        "worst_margin_mm": 0.02905721119209985,
+        "sign_changes": 3,
+        "interior_cells": 1,
+        "active_stage_rows": 2,
+        "active_material_cells": 13,
+        "max_constraint_residual": -1.3877787807814457e-17
+      },
+      "robust": {
+        "worst_margin_mm": 0.0045611883867516904,
+        "sign_changes": 3,
+        "interior_cells": 1,
+        "active_stage_rows": 2,
+        "active_material_cells": 13,
+        "max_constraint_residual": 1.3877787807814457e-17
+      },
+      "robust_neighbor": {
+        "worst_margin_mm": 0.0032132854975312564,
+        "sign_changes": 2,
+        "interior_cells": 6,
+        "active_stage_rows": 3,
+        "active_material_cells": 13,
+        "max_constraint_residual": 1.3877787807814457e-17
+      },
+      "noise_diagnostic": {
+        "marginal_analytic": [
+          0.8286617465704968,
+          0.8099181079646912,
+          0.9848836326898834
+        ],
+        "marginal_mc": [
+          0.8281478881835938,
+          0.809600830078125,
+          0.9849929809570312
+        ],
+        "product_of_marginals": 0.661002831910855,
+        "joint_mc": 0.6379928588867188,
+        "joint_mc_standard_error": 0.0013274296516594015,
+        "samples": 131072,
+        "covariance_mm2": [
+          [
+            0.0007593702780050008,
+            -0.0007781451011429992,
+            0.001369387430717379
+          ],
+          [
+            -0.0007781451011429992,
+            0.0013267628091088435,
+            -0.0013433090954097858
+          ],
+          [
+            0.001369387430717379,
+            -0.0013433090954097858,
+            0.0026840803798214396
+          ]
+        ]
+      }
+    },
+    "same_3": {
+      "nominal": {
+        "worst_margin_mm": 0.0674915379073598,
+        "sign_changes": 0,
+        "interior_cells": 0,
+        "active_stage_rows": 1,
+        "active_material_cells": 13,
+        "max_constraint_residual": 0.0
+      },
+      "robust": {
+        "worst_margin_mm": 0.04177014276771328,
+        "sign_changes": 0,
+        "interior_cells": 0,
+        "active_stage_rows": 1,
+        "active_material_cells": 13,
+        "max_constraint_residual": 0.0
+      },
+      "robust_neighbor": {
+        "worst_margin_mm": 0.04177014276771328,
+        "sign_changes": 5,
+        "interior_cells": 7,
+        "active_stage_rows": 3,
+        "active_material_cells": 13,
+        "max_constraint_residual": 0.0
+      },
+      "noise_diagnostic": {
+        "marginal_analytic": [
+          0.9864505211507343,
+          0.9999423628846905,
+          0.9999993235202624
+        ],
+        "marginal_mc": [
+          0.986724853515625,
+          0.9999542236328125,
+          0.9999923706054688
+        ],
+        "product_of_marginals": 0.986392997712972,
+        "joint_mc": 0.986724853515625,
+        "joint_mc_standard_error": 0.0003161278309445267,
+        "samples": 131072,
+        "covariance_mm2": [
+          [
+            0.000932564677263824,
+            0.0014880337104739591,
+            0.0023060206307618783
+          ],
+          [
+            0.0014880337104739591,
+            0.0025733456285119407,
+            0.004221907224694133
+          ],
+          [
+            0.0023060206307618783,
+            0.004221907224694133,
+            0.007194693818987036
+          ]
+        ]
+      }
+    },
+    "alternate_4": {
+      "nominal": {
+        "worst_margin_mm": 0.02905721119209985,
+        "sign_changes": 4,
+        "interior_cells": 2,
+        "active_stage_rows": 3,
+        "active_material_cells": 17,
+        "max_constraint_residual": 1.3877787807814457e-17
+      },
+      "robust": {
+        "worst_margin_mm": 0.0045611883867516904,
+        "sign_changes": 4,
+        "interior_cells": 2,
+        "active_stage_rows": 3,
+        "active_material_cells": 17,
+        "max_constraint_residual": 2.0816681711721685e-17
+      },
+      "robust_neighbor": {
+        "worst_margin_mm": 0.003036349092687467,
+        "sign_changes": 3,
+        "interior_cells": 9,
+        "active_stage_rows": 4,
+        "active_material_cells": 17,
+        "max_constraint_residual": 6.938893903907228e-17
+      },
+      "noise_diagnostic": {
+        "marginal_analytic": [
+          0.8286617465704968,
+          0.8099181079646912,
+          0.7921006354408142,
+          0.9875413456777772
+        ],
+        "marginal_mc": [
+          0.8281478881835938,
+          0.809600830078125,
+          0.791961669921875,
+          0.9878616333007812
+        ],
+        "product_of_marginals": 0.5249936482691966,
+        "joint_mc": 0.5839462280273438,
+        "joint_mc_standard_error": 0.0013614641106309007,
+        "samples": 131072,
+        "covariance_mm2": [
+          [
+            0.0007593702780050008,
+            -0.0007781451011429992,
+            0.0012543060057212596,
+            -0.0011434109602873202
+          ],
+          [
+            -0.0007781451011429992,
+            0.0013267628091088435,
+            -0.0014693398694027291,
+            0.0023496910863612776
+          ],
+          [
+            0.0012543060057212596,
+            -0.0014693398694027291,
+            0.002268112962126768,
+            -0.00239087557785857
+          ],
+          [
+            -0.0011434109602873202,
+            0.0023496910863612776,
+            -0.00239087557785857,
+            0.004408042365164654
+          ]
+        ]
+      }
+    },
+    "same_4": {
+      "nominal": {
+        "worst_margin_mm": 0.0674915379073598,
+        "sign_changes": 0,
+        "interior_cells": 0,
+        "active_stage_rows": 1,
+        "active_material_cells": 17,
+        "max_constraint_residual": 0.0
+      },
+      "robust": {
+        "worst_margin_mm": 0.04177014276771328,
+        "sign_changes": 0,
+        "interior_cells": 0,
+        "active_stage_rows": 1,
+        "active_material_cells": 17,
+        "max_constraint_residual": 0.0
+      },
+      "robust_neighbor": {
+        "worst_margin_mm": 0.04177014276771328,
+        "sign_changes": 1,
+        "interior_cells": 4,
+        "active_stage_rows": 2,
+        "active_material_cells": 17,
+        "max_constraint_residual": 1.3877787807814457e-17
+      },
+      "noise_diagnostic": {
+        "marginal_analytic": [
+          0.9864505211507343,
+          0.9999423628846905,
+          0.9999993235202624,
+          0.9999999628100962
+        ],
+        "marginal_mc": [
+          0.986724853515625,
+          0.9999542236328125,
+          0.9999923706054688,
+          1.0
+        ],
+        "product_of_marginals": 0.9863929610291112,
+        "joint_mc": 0.986724853515625,
+        "joint_mc_standard_error": 0.0003161278309445267,
+        "samples": 131072,
+        "covariance_mm2": [
+          [
+            0.000932564677263824,
+            0.0014880337104739591,
+            0.0023060206307618783,
+            0.0034649591526857786
+          ],
+          [
+            0.0014880337104739591,
+            0.0025733456285119407,
+            0.004221907224694133,
+            0.006610194356776479
+          ],
+          [
+            0.0023060206307618783,
+            0.004221907224694133,
+            0.007194693818987036,
+            0.011564804521966099
+          ],
+          [
+            0.0034649591526857786,
+            0.006610194356776479,
+            0.011564804521966099,
+            0.018921944614601005
+          ]
+        ]
+      }
+    }
+  },
+  "guard_noise_limits": {
+    "alternate_3": {
+      "robust": {
+        "scale": 0.9820868869425812,
+        "curvature_scale_halfwidth": 0.09820868869425813,
+        "offset_halfwidth_um": 4.910434434712906,
+        "yaw_halfwidth_deg": 0.4910434434712906
+      },
+      "robust_neighbor": {
+        "scale": 0.9294829003460451,
+        "curvature_scale_halfwidth": 0.09294829003460452,
+        "offset_halfwidth_um": 4.647414501730226,
+        "yaw_halfwidth_deg": 0.46474145017302254
+      }
+    },
+    "same_3": {
+      "robust": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      },
+      "robust_neighbor": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      }
+    },
+    "alternate_4": {
+      "robust": {
+        "scale": 0.9820868869425812,
+        "curvature_scale_halfwidth": 0.09820868869425813,
+        "offset_halfwidth_um": 4.910434434712906,
+        "yaw_halfwidth_deg": 0.4910434434712906
+      },
+      "robust_neighbor": {
+        "scale": 0.9240063327786524,
+        "curvature_scale_halfwidth": 0.09240063327786524,
+        "offset_halfwidth_um": 4.620031663893262,
+        "yaw_halfwidth_deg": 0.4620031663893262
+      }
+    },
+    "same_4": {
+      "robust": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      },
+      "robust_neighbor": {
+        "scale": 2.4294316477683378,
+        "curvature_scale_halfwidth": 0.24294316477683378,
+        "offset_halfwidth_um": 12.147158238841689,
+        "yaw_halfwidth_deg": 1.2147158238841689
+      }
+    }
+  },
+  "guard_noise_limits_meaning": "largest common multiple of the (10% curvature, 5 um offset, 0.5 deg yaw) box for which the optimized worst margin still reaches the 5 um guard",
+  "counterexample": {
+    "signs": [
+      1,
+      -1,
+      1
+    ],
+    "lengths_mm": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "offsets_mm": [
+      0.0,
+      -0.2,
+      0.0
+    ],
+    "constant_curvature_per_mm": 0.08,
+    "sign_changes": 0,
+    "signed_margins_mm": [
+      0.0050000000000000044,
+      0.075,
+      0.12500000000000003
+    ]
+  },
+  "validation": {
+    "stage_cases": 14,
+    "converged_32": 14,
+    "converged_64": 14,
+    "resolved_1um": 14,
+    "max_refinement_error_mm": 9.437510508664149e-05,
+    "max_free_resampling_error_mm": 2.886579864025407e-15
+  },
+  "critical_corner_validation": {
+    "stage_cases": 14,
+    "converged_64": 14,
+    "resolved_1um": 14,
+    "guard_disagreements": 0,
+    "max_refinement_error_mm": 7.930182739549624e-05
+  },
+  "limitations": [
+    "Each local guide resets the clamp; prior contact, orientation errors and feeding history are not propagated.",
+    "Synthetic lengths, ridges, headings, confinement and pose bounds are not measured vascular anatomy.",
+    "Only the curvature magnitude bound is derived from the published S6 reanalysis.",
+    "Minimum exposure increment is conditional on this fixed grid, reset geometry, 5 um guard and specified constraints; it is not anatomical bifurcation spacing.",
+    "Neighbor cell contrast is a discrete transition proxy, not a resolved fabricated interface.",
+    "Gaussian joint fractions test dependence assumptions; they are not measured device success rates."
+  ]
+}

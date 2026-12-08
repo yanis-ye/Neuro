@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-07",
+  "scope": "Theory-stage regression, tolerance-based regeneration and document QA; not experimental validation",
+  "review_revision": {
+    "tests": {
+      "root_modules": 113,
+      "guide_exit_theory": 15,
+      "synced_modules_run_in_folder": {
+        "branch_selection_contact": 18,
+        "flow_loading": 17,
+        "viscoelastic_recovery": 13
+      },
+      "synced_theory_roll_width_counted_in_root_modules": 16,
+      "synthetic_video_and_preflight": 17,
+      "total": 193,
+      "passed": 193,
+      "new_tests": 5,
+      "command": "python -B research_plan/run_theory_stage.py --test --test-video --compare",
+      "exit_code": 0
+    },
+    "runtime": {
+      "platform": "Linux",
+      "python": "3.13.18",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "reportlab": "4.5.1",
+      "openblas_num_threads": 1
+    },
+    "tolerance_regeneration": {
+      "tool": "research_plan/compare_outputs.py",
+      "rule": "|a-b| <= atol + rtol*scale; scale = column maximum (CSV) or max(|a|,|b|) (JSON); figures by pixel size",
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "artifacts_compared": 39,
+      "numbers_compared": 94585,
+      "all_within_tolerance": true,
+      "worst_fraction_of_tolerance": 0.393
+    },
+    "cross_platform": "The committed Windows outputs of every unchanged study agree with the Linux regeneration within tolerance; unchanged result files are kept as committed to avoid last-digit churn.",
+    "catheter_check_rerun": {
+      "module": "branch_selection_contact",
+      "cases": 230,
+      "rule_equals_solver": 230,
+      "identical_classifications_and_numeric_columns": true,
+      "note": "only the per-case timing column differs; the synced file is kept unchanged"
+    },
+    "documents": {
+      "preview": {
+        "path": "research_plan/Neuro_Research_Preview_v2_2026-12-07.pdf",
+        "pages": 2,
+        "all_pages_rendered_and_visually_inspected": true
+      },
+      "rules": {
+        "path": "research_plan/Neuro_Design_Rules_2026-12-07.pdf",
+        "pages": 1,
+        "all_pages_rendered_and_visually_inspected": true
+      },
+      "fonts": "Rebuilt on Linux with Liberation Serif/Sans; rerun build_theory_preview.py on Windows for Georgia/Arial",
+      "renderer": "Poppler pdftoppm"
+    }
+  },
+  "previous_run_windows": {
+    "timezone": "America/Tijuana",
+    "tests": {
+      "root_modules": 92,
+      "guide_exit_theory": 15,
+      "synthetic_video_and_preflight": 17,
+      "total": 124,
+      "passed": 124,
+      "new_tests": 35,
+      "command": "python -B research_plan/run_theory_stage.py --test --test-video",
+      "exit_code": 0
+    },
+    "runtime": {
+      "python": "3.13",
+      "numpy": "2.2.0",
+      "scipy": "1.16.0",
+      "matplotlib": "3.9.4",
+      "openblas_num_threads": 1
+    },
+    "independent_regeneration": {
+      "command": "python -B research_plan/run_theory_stage.py --output-root <temporary-directory>",
+      "exit_code": 0,
+      "artifacts_compared": 36,
+      "all_sha256_equal": true,
+      "artifacts": [
+        {
+          "path": "setback_design\\results\\bounded_pose_intervals.csv",
+          "equal": true,
+          "sha256": "7e02ac5ea57b9ce775f66c527fe78f3ee27645cde67b51800957c964e5bee270"
+        },
+        {
+          "path": "setback_design\\results\\gaussian_tolerances.csv",
+          "equal": true,
+          "sha256": "516ab5ac0bd4706cb28e697d7adf2099ef96917ce2f4fa1ff201e7ecc080fe4a"
+        },
+        {
+          "path": "setback_design\\results\\geometry_sensitivity.csv",
+          "equal": true,
+          "sha256": "81c0b996598945cd4a1a7ce0b2f2e61dd80e6c0d9c1a46caea8749f08a8db17f"
+        },
+        {
+          "path": "setback_design\\results\\margin_curves.csv",
+          "equal": true,
+          "sha256": "ec626d8fab179c2dcb1e2743f70d251b32a1903cf376d4ba41f36f70b38ddd58"
+        },
+        {
+          "path": "setback_design\\results\\nonlinear_checks.csv",
+          "equal": true,
+          "sha256": "7b01489c954f9adabf726025daab7fa8a0ab6cd726e60a56a6f078fe8471ef0e"
+        },
+        {
+          "path": "setback_design\\results\\pose_tolerances.png",
+          "equal": true,
+          "sha256": "2e92cd92b123c2933f25a314f960c20362ce4492f7f5755b77cadf518b72f339"
+        },
+        {
+          "path": "setback_design\\results\\radius_conventions.csv",
+          "equal": true,
+          "sha256": "c52db1be8d610a66df80011f4b968e33e6201231336c7dfc3afe68068bb23cd5"
+        },
+        {
+          "path": "setback_design\\results\\setback_design.png",
+          "equal": true,
+          "sha256": "eb2c07434a43942b8d6790789634bde03411e7248f80769fc10be972a0680bf8"
+        },
+        {
+          "path": "setback_design\\results\\specimens.csv",
+          "equal": true,
+          "sha256": "7da2c4d5dbea221f227cd26c21ef6671f85a74475525d9e2a23798f391196a65"
+        },
+        {
+          "path": "setback_design\\results\\summary.json",
+          "equal": true,
+          "sha256": "833d4463eb6764ab49f75ecc8a39322ba37ea1333c5ad5b84a58503eb6a385b8"
+        },
+        {
+          "path": "design_screening\\results\\curvature_loss_budget.csv",
+          "equal": true,
+          "sha256": "c924e90f8fcebea21bdbf660b8c31bdc222150d4a256a1e62d12b45c1ed2dd9c"
+        },
+        {
+          "path": "design_screening\\results\\magnetic_command_screen.csv",
+          "equal": true,
+          "sha256": "14879ea88bff11dcd4acac067236d843d1c3ea54da5a7a22b10b6a0f0daa5ad9"
+        },
+        {
+          "path": "design_screening\\results\\magnetic_nominal_nonlinear_check.csv",
+          "equal": true,
+          "sha256": "bea56cd372e2328a26f5b1de337629e6ef635429667dca11d5dd20f9e9b799e4"
+        },
+        {
+          "path": "design_screening\\results\\mechanism_screen.png",
+          "equal": true,
+          "sha256": "8d1d409bf7d3c1dc9ab61591e8506a6a38192ed725e7c782136471f1edd5bb4e"
+        },
+        {
+          "path": "design_screening\\results\\summary.json",
+          "equal": true,
+          "sha256": "c144e41ccc1a40084ec72466532acc5845050aaa09b0d030c7f8804883c428e5"
+        },
+        {
+          "path": "design_screening\\results\\swelling_compensation_screen.csv",
+          "equal": true,
+          "sha256": "2e11c7259428a8356c76540871e072f0736f6ddee146ebd905c34cc6a7ecbf5a"
+        },
+        {
+          "path": "design_screening\\results\\swelling_equilibrium_candidates.csv",
+          "equal": true,
+          "sha256": "74fc5962b6a7da3a1c979791fcbd6e8c2b1de0c82163682ac58e11aacaf853d1"
+        },
+        {
+          "path": "design_screening\\results\\swelling_setback_assist.csv",
+          "equal": true,
+          "sha256": "2cc2cd8962395efbb7e15634e8b4b7da22cac5ec39de36dc209a76403e4c2626"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\benchmark_summary.json",
+          "equal": true,
+          "sha256": "464d28d0281fc8ffc42d6d286e090aa3044330aa108757de5f29e3e5ecb7b4f1"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\literature_benchmarks.png",
+          "equal": true,
+          "sha256": "ed79a4531ce38dfdf94454fe15febedd431707e1228dca2e81ffb326a0f09d49"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\timoshenko_checks.csv",
+          "equal": true,
+          "sha256": "f5e7a7a66b3d9fb0d005392793c98b57b9717eaa6c902e4f8f4bb61ead164981"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\wang_fig7_theory.csv",
+          "equal": true,
+          "sha256": "94df434a9ee0e643f0d6b00f6ca4114917147bebf499f141e2b0c2f1bac0d04e"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\wang_independent_checks.csv",
+          "equal": true,
+          "sha256": "dfd8b121d739723fabbe8d10ef546263761cffa76912c045696939d9e8051e35"
+        },
+        {
+          "path": "mechanics_benchmarks\\results\\wang_tolerance_refinement.csv",
+          "equal": true,
+          "sha256": "9dd1f80c137f102e24d2945157fb58a5112583843bd086296b6da2ee6bf20495"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_corner_validation.csv",
+          "equal": true,
+          "sha256": "49ad148df5945961ebb78801c52fa875ebf6b75c2bc275fb7f3161e4e92b01fb"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_design.png",
+          "equal": true,
+          "sha256": "15b355bdd7c66c2bac9ef32bef3e3b4dc351904e08abbee5b66f650d849078b8"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_geometry.csv",
+          "equal": true,
+          "sha256": "627be827b4fcd39b74f086dc972f17c5739f6165344cc2de31f9e88e75622ab7"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_geometry.png",
+          "equal": true,
+          "sha256": "be0cede71d8197d7fada21e0dcbdd6dce158d2964b6e961db46f1b3ec88f7f20"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_margins.csv",
+          "equal": true,
+          "sha256": "1c9d74efd44bd35288d2fe6529cf7a398fdd4437c2f359749878a4acec20dee0"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_matrices.csv",
+          "equal": true,
+          "sha256": "0c1e76eb13b85213cc7d0c08e238a3079c62cb67efa53eb59f2aa0720d8d072e"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_metrics.json",
+          "equal": true,
+          "sha256": "40ee05545ddfd6ba16029299574c523d209bf4094d2e3ba8a197d331e100c726"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_profiles.csv",
+          "equal": true,
+          "sha256": "4cf0c318893f42e83cbead65f4a016f6003db7171cda31b707172f0c9bf84bf7"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_spacing.csv",
+          "equal": true,
+          "sha256": "4d2d259c82c1b9df986885b7bcf00eda99a2087b119d8ef07589657e1b1b6757"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_switches.csv",
+          "equal": true,
+          "sha256": "3bcd7d1fe81ea63c517a4a258124c1dfb54750564601f5039da11c447b2ad7ad"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_thresholds.csv",
+          "equal": true,
+          "sha256": "b4e78fbd66d8486dea469667d3692214ea199327956ddd9a1af131a347c2474d"
+        },
+        {
+          "path": "inverse_design\\results\\multistage_validation.csv",
+          "equal": true,
+          "sha256": "c237a4729120ac392a114c71fb64fe38f6d1125dce8ce57066df21a1c41e6193"
+        }
+      ]
+    },
+    "documents": {
+      "preview": {
+        "path": "research_plan/Neuro_Research_Preview_v2_2026-12-07.pdf",
+        "pages": 2,
+        "all_pages_rendered_and_visually_inspected": true
+      },
+      "rules": {
+        "path": "research_plan/Neuro_Design_Rules_2026-12-07.pdf",
+        "pages": 1,
+        "all_pages_rendered_and_visually_inspected": true
+      },
+      "renderer": "Poppler pdftoppm",
+      "independent_temp_rebuild_same_extracted_text": true
+    },
+    "note": "Codex run on Windows before the review revision. SHA-256 equality held on that machine; files changed by the revision no longer match these hashes."
+  },
+  "limitations": [
+    "No new physical measurements",
+    "Geometry, pose and material scenarios are explicitly conditional",
+    "Three nonlinear magnetic commands miss their formal nominal margin by 0.05-0.10 um",
+    "Alternating multistage designs keep the 5 um guard only up to 0.98 of the stated error box",
+    "Straight and matched magnetic minima are bounded by the nominal parent wall of a straight-channel geometry",
+    "3D rod and dwell-time calibration remain unsupported; flow, relaxation and gravity modules are models, not measurements"
+  ]
+}

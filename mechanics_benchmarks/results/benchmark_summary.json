@@ -1,0 +1,45 @@
+{
+  "source_urls": {
+    "Wang": "https://www.imechanica.org/sites/default/files/Hard-magnetic%20Elastica.pdf",
+    "Timoshenko": "https://doi.org/10.1364/JOSA.11.000233",
+    "Hong": "https://suo.seas.harvard.edu/sites/g/files/omnuum4271/files/suo/files/200.pdf"
+  },
+  "scope": "Published analytical theory reproduction and numerical code verification; no experimental-dot fit",
+  "wang": {
+    "curve_points": 204,
+    "independent_loads": [
+      0.05,
+      0.2,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "max_bvp_quadrature_y_difference": 1.367169710775329e-10,
+    "max_32_y_error": 6.0585379470956546e-05,
+    "max_64_y_error": 1.5150541468889056e-05,
+    "all_refinements_reduce_y_error": true,
+    "max_64_tip_error_deg": 0.003562301813088496,
+    "max_bvp_residual": 1.99996819427419e-08,
+    "max_tolerance_refinement_y_difference": 1.156408302449563e-12,
+    "physical_field_note": "Benchmark uses eta=MB/G directly; quoted 50mT-to-eta mappings in the paper text/caption differ from each other and from stated M/G"
+  },
+  "timoshenko": {
+    "cases": 40,
+    "max_relative_difference": 1.9739765377835283e-13
+  },
+  "free_swelling": {
+    "Nv": 0.001,
+    "chi": 0.2,
+    "J": 33.23163031605932,
+    "stretch": 3.215021508065003,
+    "published_rounded_stretch": 3.215,
+    "energy_minimizer_J": 33.231628481948505,
+    "minimizer_relative_J_difference": 5.519171930590261e-08,
+    "stationarity_residual": -5.692061405548898e-19,
+    "complex_step_energy_derivative": 1.4142666408330646e-17,
+    "existing_model_residual_infinite_chain": 7.589415207398531e-19,
+    "energy_second_derivative": 1.4980172383930197e-05,
+    "reference": "Hong et al. 2008, Eq.21-24 and Eq.32, printed p.1788 (PDF p.10)",
+    "scope": "Published equilibrium benchmark; no validation of salt response or swelling kinetics"
+  }
+}

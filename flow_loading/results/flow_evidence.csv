@@ -1,0 +1,6 @@
+source,quantity,low,high,note
+"Movie S2 (open bath), tip advance, assuming real-time 5 fps","probe speed, not fluid speed",0.004,0.025,mean ~4 mm/s over 2.2-8.0 s; bursts ~2.5 cm/s
+"Schuhmann et al. JoVE 2018 step 3.9-3.10, 400 um needle",mean speed in a 400 um channel,0.022104853207207686,0.06631455962162307,"10 mL/h typical, 20-30 mL/h to start"
+"JoVE volume per mm scaled to PE-8, x Movie S2 advance",mean speed in a 400 um parent channel,0.019894367886486918,0.09947183943243458,Q = 2.5-12.5 uL/s; catheter exit 0.08-0.40 m/s
+"Poiseuille, 30 cm PE-8 (ID 200 um), per bar of syringe pressure","mean speed in a 400 um channel, per bar",0.10395874916833002,0.10395874916833002,13.1 uL/s per bar; catheter exit 0.42 m/s per bar
+"Fall et al. Ann Biomed Eng 2026, rat ICA PC-MRI (Table 1)","blood speed, mean-max",0.091,0.246,"absent during implantation: CCA ligated, OD 355 um catheter in ICA"
