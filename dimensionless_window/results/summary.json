@@ -1,0 +1,275 @@
+{
+  "scope": "Planar unloaded free arcs; centered aligned nominal outlet; deterministic single-axis offset/yaw limits, not Gaussian SDs or success probabilities. No new contact physics.",
+  "groups": "c=R_T/R_M, eps=a/R_T; no fitted outcome counts",
+  "exact_reference": "setback_design.model; exact arc not reimplemented",
+  "margin_error": "Relative deficit from exact: 2*c*eps/(1+c), within the interior equal-margin domain",
+  "error_thresholds": "For a fixed c, eps_p=p*(1+c)/(2*c). Errors exceed p above this value.",
+  "sweep": {
+    "c_min": 0.1,
+    "c_max": 0.99,
+    "eps": [
+      0.005,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "points": 720,
+    "maximum_relative_error": 0.09949748743715954
+  },
+  "s6_points": [
+    {
+      "pair": "limiting",
+      "radius_T_mm": 10.858275986761772,
+      "radius_M_mm": 13.431500917926563,
+      "c": 0.808418660960638,
+      "eps": 0.004604782569623315,
+      "a_mm": 0.05,
+      "exact_margin_um": 5.318827332107368,
+      "closed_margin_um": 5.296929941476975,
+      "exact_margin_over_a": 0.10637654664214737,
+      "closed_margin_over_a": 0.1059385988295395,
+      "exact_offset_alone_um": 5.31882733210746,
+      "closed_yaw_deg": 0.2769497104210831,
+      "exact_yaw_alone_deg": 0.27723790678746546,
+      "relative_margin_error": 0.004116958356254301,
+      "eps_at_1pct_margin_error": 0.011184914131074777,
+      "eps_at_5pct_margin_error": 0.05592457065537389
+    },
+    {
+      "pair": "mean_radius",
+      "radius_T_mm": 8.8199113212248,
+      "radius_M_mm": 18.100733365000025,
+      "c": 0.4872681754585245,
+      "eps": 0.00566899123800449,
+      "a_mm": 0.05,
+      "exact_margin_um": 17.301638630151718,
+      "closed_margin_um": 17.237369594874856,
+      "exact_margin_over_a": 0.34603277260303433,
+      "closed_margin_over_a": 0.34474739189749715,
+      "exact_offset_alone_um": 17.30163863015228,
+      "closed_yaw_deg": 0.9068619108035164,
+      "exact_yaw_alone_deg": 0.9078003058921758,
+      "relative_margin_error": 0.003714621294011836,
+      "eps_at_1pct_margin_error": 0.015261289884764065,
+      "eps_at_5pct_margin_error": 0.07630644942382034
+    },
+    {
+      "pair": "mean_curvature",
+      "radius_T_mm": 8.706235867162697,
+      "radius_M_mm": 17.28765668360956,
+      "c": 0.5036099470564501,
+      "eps": 0.005743010040491203,
+      "a_mm": 0.05,
+      "exact_margin_um": 16.57035688941044,
+      "closed_margin_um": 16.506609773209817,
+      "exact_margin_over_a": 0.3314071377882088,
+      "closed_margin_over_a": 0.3301321954641963,
+      "exact_offset_alone_um": 16.570356889411293,
+      "closed_yaw_deg": 0.8788563594449426,
+      "exact_yaw_alone_deg": 0.8797893645630287,
+      "relative_margin_error": 0.003847057527249934,
+      "eps_at_1pct_margin_error": 0.014928318591053456,
+      "eps_at_5pct_margin_error": 0.07464159295526727
+    }
+  ],
+  "baseline_wall_checks": {
+    "limiting": {
+      "applicable": true,
+      "T_first_contact_D_mm": 2.074442188807562,
+      "M_first_contact_D_mm": 2.309242379476573,
+      "interior_optimum_before_first_contact": true,
+      "scope": "Baseline zero-pose free-arc wall onset only; not pose-dependent contact validation."
+    },
+    "mean_radius": {
+      "applicable": true,
+      "T_first_contact_D_mm": 1.8676093083110077,
+      "M_first_contact_D_mm": 2.6833362342427405,
+      "interior_optimum_before_first_contact": true,
+      "scope": "Baseline zero-pose free-arc wall onset only; not pose-dependent contact validation."
+    },
+    "mean_curvature": {
+      "applicable": true,
+      "T_first_contact_D_mm": 1.8553960080977534,
+      "M_first_contact_D_mm": 2.6220340717549466,
+      "interior_optimum_before_first_contact": true,
+      "scope": "Baseline zero-pose free-arc wall onset only; not pose-dependent contact validation."
+    }
+  },
+  "d0_invariance": {
+    "limiting": [
+      {
+        "d0_mm": 0.13,
+        "exact_margin_um": 5.318827332107368,
+        "exact_L_opt_mm": 1.0946570313183417,
+        "exact_D_opt_mm": 0.9646570313183417,
+        "exact_offset_alone_um": 5.31882733210746,
+        "exact_yaw_alone_deg": 0.27723790678746546,
+        "lower_D_mm": 0.9108302448892384,
+        "upper_D_mm": 1.0278644531173189,
+        "width_mm": 0.11703420822808053,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.162,
+        "exact_margin_um": 5.318827332107368,
+        "exact_L_opt_mm": 1.0946570313183417,
+        "exact_D_opt_mm": 0.9326570313183417,
+        "exact_offset_alone_um": 5.31882733210746,
+        "exact_yaw_alone_deg": 0.27723790678746546,
+        "lower_D_mm": 0.8788302448892383,
+        "upper_D_mm": 0.9958644531173187,
+        "width_mm": 0.11703420822808042,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.2,
+        "exact_margin_um": 5.318827332107368,
+        "exact_L_opt_mm": 1.0946570313183417,
+        "exact_D_opt_mm": 0.8946570313183417,
+        "exact_offset_alone_um": 5.31882733210746,
+        "exact_yaw_alone_deg": 0.27723790678746546,
+        "lower_D_mm": 0.8408302448892384,
+        "upper_D_mm": 0.9578644531173188,
+        "width_mm": 0.11703420822808042,
+        "interior_optimum_admissible": true
+      }
+    ],
+    "mean_radius": [
+      {
+        "d0_mm": 0.13,
+        "exact_margin_um": 17.301638630151718,
+        "exact_L_opt_mm": 1.0875014751345433,
+        "exact_D_opt_mm": 0.9575014751345433,
+        "exact_offset_alone_um": 17.30163863015228,
+        "exact_yaw_alone_deg": 0.9078003058921758,
+        "lower_D_mm": 0.8078118852533709,
+        "upper_D_mm": 1.2144602398360727,
+        "width_mm": 0.40664835458270177,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.162,
+        "exact_margin_um": 17.301638630151718,
+        "exact_L_opt_mm": 1.0875014751345433,
+        "exact_D_opt_mm": 0.9255014751345433,
+        "exact_offset_alone_um": 17.30163863015228,
+        "exact_yaw_alone_deg": 0.9078003058921758,
+        "lower_D_mm": 0.7758118852533709,
+        "upper_D_mm": 1.1824602398360728,
+        "width_mm": 0.406648354582702,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.2,
+        "exact_margin_um": 17.301638630151718,
+        "exact_L_opt_mm": 1.0875014751345433,
+        "exact_D_opt_mm": 0.8875014751345434,
+        "exact_offset_alone_um": 17.30163863015228,
+        "exact_yaw_alone_deg": 0.9078003058921758,
+        "lower_D_mm": 0.7378118852533708,
+        "upper_D_mm": 1.1444602398360728,
+        "width_mm": 0.406648354582702,
+        "interior_optimum_admissible": true
+      }
+    ],
+    "mean_curvature": [
+      {
+        "d0_mm": 0.13,
+        "exact_margin_um": 16.57035688941044,
+        "exact_L_opt_mm": 1.074580311221283,
+        "exact_D_opt_mm": 0.944580311221283,
+        "exact_offset_alone_um": 16.570356889411293,
+        "exact_yaw_alone_deg": 0.8797893645630287,
+        "lower_D_mm": 0.8017314992616058,
+        "upper_D_mm": 1.1838742970166334,
+        "width_mm": 0.3821427977550276,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.162,
+        "exact_margin_um": 16.57035688941044,
+        "exact_L_opt_mm": 1.074580311221283,
+        "exact_D_opt_mm": 0.912580311221283,
+        "exact_offset_alone_um": 16.570356889411293,
+        "exact_yaw_alone_deg": 0.8797893645630287,
+        "lower_D_mm": 0.7697314992616058,
+        "upper_D_mm": 1.1518742970166334,
+        "width_mm": 0.3821427977550276,
+        "interior_optimum_admissible": true
+      },
+      {
+        "d0_mm": 0.2,
+        "exact_margin_um": 16.57035688941044,
+        "exact_L_opt_mm": 1.074580311221283,
+        "exact_D_opt_mm": 0.8745803112212831,
+        "exact_offset_alone_um": 16.570356889411293,
+        "exact_yaw_alone_deg": 0.8797893645630287,
+        "lower_D_mm": 0.7317314992616057,
+        "upper_D_mm": 1.1138742970166333,
+        "width_mm": 0.3821427977550276,
+        "interior_optimum_admissible": true
+      }
+    ]
+  },
+  "a_scaling": {
+    "limiting": [
+      {
+        "a_mm": 0.05,
+        "L_opt_mm": 1.0958369646304031,
+        "m_over_a": 0.1059385988295395,
+        "margin_um": 5.296929941476975,
+        "yaw_rad": 0.004833684309292751,
+        "yaw_deg": 0.2769497104210831
+      },
+      {
+        "a_mm": 0.1,
+        "L_opt_mm": 1.5497474975300818,
+        "m_over_a": 0.1059385988295395,
+        "margin_um": 10.59385988295395,
+        "yaw_rad": 0.0068358619064318345,
+        "yaw_deg": 0.39166603657279697
+      }
+    ],
+    "mean_radius": [
+      {
+        "a_mm": 0.05,
+        "L_opt_mm": 1.0890616486675242,
+        "m_over_a": 0.34474739189749715,
+        "margin_um": 17.237369594874856,
+        "yaw_rad": 0.015827726204448497,
+        "yaw_deg": 0.9068619108035164
+      },
+      {
+        "a_mm": 0.1,
+        "L_opt_mm": 1.5401657538060154,
+        "m_over_a": 0.34474739189749715,
+        "margin_um": 34.47473918974971,
+        "yaw_rad": 0.022383785059859097,
+        "yaw_deg": 1.282496413457913
+      }
+    ],
+    "mean_curvature": [
+      {
+        "a_mm": 0.05,
+        "L_opt_mm": 1.0761247431510088,
+        "m_over_a": 0.3301321954641963,
+        "margin_um": 16.506609773209817,
+        "yaw_rad": 0.015338937124405013,
+        "yaw_deg": 0.8788563594449426
+      },
+      {
+        "a_mm": 0.1,
+        "L_opt_mm": 1.5218702065694203,
+        "m_over_a": 0.3301321954641963,
+        "margin_um": 33.013219546419634,
+        "yaw_rad": 0.021692532913721727,
+        "yaw_deg": 1.2428905829048813
+      }
+    ]
+  },
+  "existing_geometry_sensitivity": {
+    "rows": 24,
+    "max_absolute_Dstar_difference_mm": 0.0
+  },
+  "applicability": "D_opt>=0 and first-forward arcs must hold. The raw window width is translation invariant in d0; clipping at D=0 or the forward limit can change the feasible window. Existing passive_contact_setback is consulted only for the fixed baseline S6 geometry. Dimensionless collapse does not remove eps dependence or certify arbitrary channel walls."
+}
