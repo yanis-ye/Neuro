@@ -1,0 +1,11 @@
+{
+  "force_uN": null,
+  "gap_um": null,
+  "repeat_fraction": null,
+  "match_kappa_per_mm": null,
+  "match_B_N_mm2": null,
+  "arrival_um": null,
+  "timing_s": null,
+  "time_unit_s": null,
+  "source": ""
+}
