@@ -1,0 +1,605 @@
+{
+ "layouts": {
+  "bare": {
+   "b": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "b_principal": [
+    1.0,
+    1.0
+   ],
+   "stiff_axis_deg": 0.0,
+   "anisotropy": 0.0,
+   "centroid_um": 0.0,
+   "amag": 1.0,
+   "exact_field_over_bare": {
+    "-0.4": 0.8419090911565432,
+    "+0.0": 0.9999999999999984,
+    "+0.4": 1.1574355176626416
+   },
+   "direction_change_deg": {
+    "-0.4": 0.0,
+    "+0.0": 0.0,
+    "+0.4": 0.0
+   },
+   "peak_lead_strain_pct": 0.0,
+   "zero_field_offset_if_lead_pulls_um": {}
+  },
+  "central": {
+   "b": [
+    [
+     1.0006463,
+     0.0
+    ],
+    [
+     0.0,
+     1.0006463
+    ]
+   ],
+   "b_principal": [
+    1.0006463,
+    1.0006463
+   ],
+   "stiff_axis_deg": 0.0,
+   "anisotropy": 0.0,
+   "centroid_um": 0.0,
+   "amag": 0.99,
+   "exact_field_over_bare": {
+    "-0.4": 0.8510662736651895,
+    "+0.0": 1.010753838383837,
+    "+0.4": 1.1697798197187304
+   },
+   "direction_change_deg": {
+    "-0.4": 0.0,
+    "+0.0": 0.0,
+    "+0.4": 0.0
+   },
+   "peak_lead_strain_pct": 0.5377770579131234,
+   "zero_field_offset_if_lead_pulls_um": {
+    "-0.4": 0.0,
+    "+0.4": 0.0
+   }
+  },
+  "eccentric": {
+   "b": [
+    [
+     1.060138705812348,
+     0.05949240581234793
+    ],
+    [
+     0.05949240581234793,
+     1.060138705812348
+    ]
+   ],
+   "b_principal": [
+    1.1196311116246958,
+    1.0006463
+   ],
+   "stiff_axis_deg": 45.0,
+   "anisotropy": 0.11223513581038594,
+   "centroid_um": 21.247287790124265,
+   "amag": 0.99,
+   "exact_field_over_bare": {
+    "-0.4": 0.9128973022799692,
+    "+0.0": 1.0722863809383416,
+    "+0.4": 1.2311245301026814
+   },
+   "direction_change_deg": {
+    "-0.4": 3.695983900291016,
+    "+0.0": 3.1450770391502783,
+    "+0.4": 2.739718335035743
+   },
+   "peak_lead_strain_pct": 2.658927959722485,
+   "zero_field_offset_if_lead_pulls_um": {
+    "-0.4": 68.94909742933623,
+    "+0.4": 51.09186686116861
+   }
+  },
+  "double": {
+   "b": [
+    [
+     1.06366055,
+     0.06333739999999999
+    ],
+    [
+     0.06333739999999999,
+     1.06366055
+    ]
+   ],
+   "b_principal": [
+    1.12699795,
+    1.00032315
+   ],
+   "stiff_axis_deg": 45.0,
+   "anisotropy": 0.11909325771271669,
+   "centroid_um": 0.0,
+   "amag": 0.99,
+   "exact_field_over_bare": {
+    "-0.4": 0.9166771825842753,
+    "+0.0": 1.076030303167851,
+    "+0.4": 1.2348434900154885
+   },
+   "direction_change_deg": {
+    "-0.4": 3.918958849098987,
+    "+0.0": 3.3369022708437726,
+    "+0.4": 2.908136137949992
+   },
+   "peak_lead_strain_pct": 2.7728008082087285,
+   "zero_field_offset_if_lead_pulls_um": {
+    "-0.4": 0.0,
+    "+0.4": 0.0
+   }
+  }
+ },
+ "principal_axis_identification": [
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "small",
+   "tip_um": 334.50396011784676,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 51.44397167306022,
+   "p95_axis_error_deg": 85.27689407732203
+  },
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "small",
+   "tip_um": 334.50396011784676,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 51.194346227406754,
+   "p95_axis_error_deg": 85.3069823714223
+  },
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "small",
+   "tip_um": 334.50396011784676,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 51.75012502128327,
+   "p95_axis_error_deg": 85.63836063367218
+  },
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "operating",
+   "tip_um": 1287.2574105796823,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 51.73214433444229,
+   "p95_axis_error_deg": 85.73520501942663
+  },
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "operating",
+   "tip_um": 1287.2574105796823,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 51.34684551357003,
+   "p95_axis_error_deg": 85.2279557476035
+  },
+  {
+   "layout": "central",
+   "r_e_mm": 0.0,
+   "anisotropy": 0.0,
+   "field": "operating",
+   "tip_um": 1287.2574105796823,
+   "out_of_plane_um": 0.0,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 51.07916841803626,
+   "p95_axis_error_deg": 85.02785923041047
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "small",
+   "tip_um": 332.9086478445424,
+   "out_of_plane_um": 1.6057394657227466,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 21.977902826059726,
+   "p95_axis_error_deg": 45.49905759743469
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "small",
+   "tip_um": 332.9086478445424,
+   "out_of_plane_um": 1.6057394657227466,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 39.16629088536469,
+   "p95_axis_error_deg": 78.70770061054782
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "small",
+   "tip_um": 332.9086478445424,
+   "out_of_plane_um": 1.6057394657227466,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 45.30840136182759,
+   "p95_axis_error_deg": 82.46668806420153
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "operating",
+   "tip_um": 1281.5661323428958,
+   "out_of_plane_um": 6.06349185135582,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 4.851501396036812,
+   "p95_axis_error_deg": 9.41388089525966
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "operating",
+   "tip_um": 1281.5661323428958,
+   "out_of_plane_um": 6.06349185135582,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 13.835794867524227,
+   "p95_axis_error_deg": 26.796131355130253
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.1,
+   "anisotropy": 0.009659889187256217,
+   "field": "operating",
+   "tip_um": 1281.5661323428958,
+   "out_of_plane_um": 6.06349185135582,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 28.75495127140569,
+   "p95_axis_error_deg": 64.48952671340778
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "small",
+   "tip_um": 328.34526092938324,
+   "out_of_plane_um": 6.24360601399342,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 4.519964213416892,
+   "p95_axis_error_deg": 8.999401024651844
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "small",
+   "tip_um": 328.34526092938324,
+   "out_of_plane_um": 6.24360601399342,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 12.627358959369998,
+   "p95_axis_error_deg": 25.33482906867761
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "small",
+   "tip_um": 328.34526092938324,
+   "out_of_plane_um": 6.24360601399342,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 26.947224584565127,
+   "p95_axis_error_deg": 58.63274946294692
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "operating",
+   "tip_um": 1265.2627027149558,
+   "out_of_plane_um": 23.612172363696487,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 1.2042584943316166,
+   "p95_axis_error_deg": 2.3625932498607476
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "operating",
+   "tip_um": 1265.2627027149558,
+   "out_of_plane_um": 23.612172363696487,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 2.997318819712533,
+   "p95_axis_error_deg": 5.879042748055571
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.2,
+   "anisotropy": 0.038087672702465415,
+   "field": "operating",
+   "tip_um": 1265.2627027149558,
+   "out_of_plane_um": 23.612172363696487,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 6.236542336859388,
+   "p95_axis_error_deg": 12.203189777608014
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "small",
+   "tip_um": 321.416086250761,
+   "out_of_plane_um": 13.42334308004761,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 2.127498782801726,
+   "p95_axis_error_deg": 4.151249987746006
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "small",
+   "tip_um": 321.416086250761,
+   "out_of_plane_um": 13.42334308004761,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 5.369852857879343,
+   "p95_axis_error_deg": 10.226023539143815
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "small",
+   "tip_um": 321.416086250761,
+   "out_of_plane_um": 13.42334308004761,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 11.979953903650028,
+   "p95_axis_error_deg": 22.730079374674162
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "operating",
+   "tip_um": 1240.441385951288,
+   "out_of_plane_um": 50.88036141020113,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 0.5620053545846224,
+   "p95_axis_error_deg": 1.107409817602461
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "operating",
+   "tip_um": 1240.441385951288,
+   "out_of_plane_um": 50.88036141020113,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 1.447375729192317,
+   "p95_axis_error_deg": 2.8187498137155167
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.3,
+   "anisotropy": 0.08370469054483949,
+   "field": "operating",
+   "tip_um": 1240.441385951288,
+   "out_of_plane_um": 50.88036141020113,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 2.7906141342443727,
+   "p95_axis_error_deg": 5.5825396561564995
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "small",
+   "tip_um": 317.3168133472222,
+   "out_of_plane_um": 17.757291956926796,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 1.6323717951758134,
+   "p95_axis_error_deg": 3.209192868062772
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "small",
+   "tip_um": 317.3168133472222,
+   "out_of_plane_um": 17.757291956926796,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 4.044754915453392,
+   "p95_axis_error_deg": 7.898458860884535
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "small",
+   "tip_um": 317.3168133472222,
+   "out_of_plane_um": 17.757291956926796,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 8.375225306378809,
+   "p95_axis_error_deg": 16.546667533627616
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "operating",
+   "tip_um": 1225.7205039154992,
+   "out_of_plane_um": 67.39855290037822,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 0.43307202795036237,
+   "p95_axis_error_deg": 0.8540287187561574
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "operating",
+   "tip_um": 1225.7205039154992,
+   "out_of_plane_um": 67.39855290037822,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 1.058928755080968,
+   "p95_axis_error_deg": 2.0641349722441986
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11223513581038594,
+   "field": "operating",
+   "tip_um": 1225.7205039154992,
+   "out_of_plane_um": 67.39855290037822,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 2.1246729967831697,
+   "p95_axis_error_deg": 4.170096598180531
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "small",
+   "tip_um": 308.38655546476645,
+   "out_of_plane_um": 27.454802898388365,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 1.0333128660005813,
+   "p95_axis_error_deg": 2.0198311531876665
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "small",
+   "tip_um": 308.38655546476645,
+   "out_of_plane_um": 27.454802898388365,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 2.6293909966646525,
+   "p95_axis_error_deg": 5.0782487761944255
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "small",
+   "tip_um": 308.38655546476645,
+   "out_of_plane_um": 27.454802898388365,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 5.243326143982665,
+   "p95_axis_error_deg": 10.198961206832978
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "operating",
+   "tip_um": 1193.558532444484,
+   "out_of_plane_um": 104.51168369731083,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 0.27705828716164105,
+   "p95_axis_error_deg": 0.5337156750813553
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "operating",
+   "tip_um": 1193.558532444484,
+   "out_of_plane_um": 104.51168369731083,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 0.682120451753945,
+   "p95_axis_error_deg": 1.3297681345728865
+  },
+  {
+   "layout": "eccentric",
+   "r_e_mm": 0.45,
+   "anisotropy": 0.17897252864687957,
+   "field": "operating",
+   "tip_um": 1193.558532444484,
+   "out_of_plane_um": 104.51168369731083,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 1.3756159502765974,
+   "p95_axis_error_deg": 2.68562477086415
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "small",
+   "tip_um": 316.4589989934642,
+   "out_of_plane_um": 18.78782866575317,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 1.5239312000005991,
+   "p95_axis_error_deg": 3.0098602701703014
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "small",
+   "tip_um": 316.4589989934642,
+   "out_of_plane_um": 18.78782866575317,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 3.7597085840295694,
+   "p95_axis_error_deg": 7.3398696599839495
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "small",
+   "tip_um": 316.4589989934642,
+   "out_of_plane_um": 18.78782866575317,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 8.018232543490324,
+   "p95_axis_error_deg": 15.776719206286376
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "operating",
+   "tip_um": 1222.6378319921062,
+   "out_of_plane_um": 71.33016966315883,
+   "sigma_p_um": 2.0,
+   "rms_axis_error_deg": 0.41945291921393146,
+   "p95_axis_error_deg": 0.8244845247018066
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "operating",
+   "tip_um": 1222.6378319921062,
+   "out_of_plane_um": 71.33016966315883,
+   "sigma_p_um": 5.0,
+   "rms_axis_error_deg": 0.9869633705739301,
+   "p95_axis_error_deg": 1.9301211908262637
+  },
+  {
+   "layout": "double",
+   "r_e_mm": 0.35,
+   "anisotropy": 0.11909325771271669,
+   "field": "operating",
+   "tip_um": 1222.6378319921062,
+   "out_of_plane_um": 71.33016966315883,
+   "sigma_p_um": 10.0,
+   "rms_axis_error_deg": 2.064480338808106,
+   "p95_axis_error_deg": 4.036490752725437
+  }
+ ]
+}
